@@ -23,9 +23,9 @@
   body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 14px; min-height: 100vh; }
 
   /* NAV */
-  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 4px; position: sticky; top: 0; z-index: 100; }
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 4px; position: sticky; top: 0; z-index: 100; overflow-x: auto; }
   nav .brand { font-weight: 700; font-size: 15px; color: var(--accent); padding: 14px 12px 14px 0; border-right: 1px solid var(--border); margin-right: 8px; white-space: nowrap; }
-  nav button { background: none; border: none; color: var(--text2); padding: 14px 16px; cursor: pointer; font-size: 14px; border-bottom: 2px solid transparent; transition: all .15s; }
+  nav button { background: none; border: none; color: var(--text2); padding: 14px 16px; cursor: pointer; font-size: 14px; border-bottom: 2px solid transparent; transition: all .15s; white-space: nowrap; }
   nav button:hover { color: var(--text); }
   nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -38,33 +38,38 @@
 
   /* TOOLBAR */
   .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-  .toolbar input[type=text], .toolbar select { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: var(--radius); font-size: 13px; outline: none; }
+  .toolbar input[type=text], .toolbar select { width: auto; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: var(--radius); font-size: 13px; outline: none; }
   .toolbar input[type=text]:focus, .toolbar select:focus { border-color: var(--accent); }
   .toolbar .spacer { flex: 1; }
   button.btn { padding: 7px 16px; border-radius: var(--radius); border: none; cursor: pointer; font-size: 13px; font-weight: 500; transition: opacity .15s; }
   button.btn:hover { opacity: .85; }
+  button.btn:disabled { opacity: .5; cursor: not-allowed; }
   button.btn-primary { background: var(--accent); color: #fff; }
   button.btn-success { background: var(--success); color: #000; }
   button.btn-warn { background: var(--warn); color: #000; }
   button.btn-danger { background: var(--danger); color: #fff; }
   button.btn-ghost { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* TABLE */
   .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
   table { width: 100%; border-collapse: collapse; }
   thead tr { background: var(--surface2); }
-  th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
-  th:hover { color: var(--text); }
+  th { padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; border-bottom: 1px solid var(--border); user-select: none; }
+  th.sortable { cursor: pointer; }
+  th.sortable:hover { color: var(--text); }
   th .sort-icon { margin-left: 4px; opacity: .5; }
+  th.sorted .sort-icon { opacity: 1; color: var(--accent); }
   td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   tbody tr:hover { background: rgba(79,126,248,.05); }
   td .actions { display: flex; gap: 6px; }
   td .icon-btn { background: none; border: none; color: var(--text2); cursor: pointer; padding: 4px; border-radius: 4px; font-size: 15px; line-height: 1; }
   td .icon-btn:hover { color: var(--text); background: var(--surface2); }
+  .table-foot { font-size: 12px; color: var(--text2); margin-top: 8px; }
 
   /* CHIPS */
-  .chip { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .chip { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .chip-blue { background: rgba(79,126,248,.2); color: #7da4fc; }
   .chip-green { background: rgba(56,199,160,.2); color: #4dd4aa; }
   .chip-orange { background: rgba(245,166,35,.2); color: #f7be5c; }
@@ -79,14 +84,19 @@
   .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .form-grid .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } main { padding: 16px; } .modal { padding: 18px; } }
   label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; font-weight: 500; }
+  .hint { font-size: 11px; color: var(--text2); margin-top: 4px; }
   input, select, textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius); font-size: 13px; outline: none; font-family: inherit; }
+  input[type=checkbox] { width: auto; }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   textarea { resize: vertical; min-height: 70px; }
   .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
   .file-zone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 14px; text-align: center; cursor: pointer; transition: border-color .15s; color: var(--text2); font-size: 12px; }
   .file-zone:hover { border-color: var(--accent); color: var(--text); }
   .file-zone.has-file { border-color: var(--success); color: var(--success); }
+  .check-list { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .check-list label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); margin: 0; cursor: pointer; }
 
   /* DASHBOARD */
   .dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -94,15 +104,30 @@
   .cert-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
   .cert-card .body { font-size: 12px; color: var(--text2); margin-bottom: 14px; }
   .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .progress-label { font-size: 12px; color: var(--text2); width: 110px; flex-shrink: 0; }
+  .progress-label { font-size: 12px; color: var(--text2); width: 80px; flex-shrink: 0; }
   .progress-bar { flex: 1; height: 7px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
   .progress-fill { height: 100%; border-radius: 4px; transition: width .4s; }
-  .progress-val { font-size: 12px; font-weight: 600; width: 60px; text-align: right; flex-shrink: 0; }
+  .progress-val { font-size: 12px; font-weight: 600; width: 76px; text-align: right; flex-shrink: 0; }
   .stat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .stat { background: var(--surface2); border-radius: var(--radius); padding: 8px 12px; flex: 1; min-width: 70px; }
   .stat .val { font-size: 18px; font-weight: 700; }
   .stat .lbl { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
-  .alert-banner { background: rgba(245,166,35,.1); border: 1px solid rgba(245,166,35,.3); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 16px; font-size: 13px; color: var(--warn); display: flex; align-items: center; gap: 8px; }
+  .card-note { margin-top: 6px; font-size: 12px; color: var(--text2); }
+  .annual { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .annual-title { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .annual-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 2px 0; }
+  .annual-row .when { color: var(--text2); }
+  .alert-banner { background: rgba(245,166,35,.1); border: 1px solid rgba(245,166,35,.3); border-radius: var(--radius); padding: 10px 16px; margin-bottom: 10px; font-size: 13px; color: var(--warn); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .alert-banner.danger { background: rgba(224,82,82,.1); border-color: rgba(224,82,82,.35); color: #e87878; }
+  .alert-banner.info { background: rgba(79,126,248,.1); border-color: rgba(79,126,248,.3); color: #9db8fd; }
+  .alert-banner .btn { margin-left: auto; }
+
+  /* DATA SECTION */
+  .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .panel p { font-size: 13px; color: var(--text2); margin-bottom: 12px; line-height: 1.5; }
+  .panel .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* EMPTY STATE */
   .empty { text-align: center; padding: 48px; color: var(--text2); }
@@ -110,28 +135,32 @@
   .empty p { font-size: 14px; }
 
   /* MISC */
-  .link-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; }
+  .link-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0; font-family: inherit; }
   .text-success { color: var(--success); }
   .text-warn { color: var(--warn); }
   .text-danger { color: var(--danger); }
   .text-muted { color: var(--text2); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* TOAST */
-  #toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: var(--radius); font-size: 13px; opacity: 0; transition: opacity .3s; z-index: 999; pointer-events: none; }
+  #toast { position: fixed; bottom: 24px; right: 24px; max-width: min(460px, calc(100vw - 48px)); background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 12px 20px; border-radius: var(--radius); font-size: 13px; opacity: 0; transition: opacity .3s; z-index: 999; pointer-events: none; }
   #toast.show { opacity: 1; }
+  #toast.error { border-color: var(--danger); }
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Sections">
   <div class="brand">🛡 CPE Tracker</div>
-  <button class="active" onclick="showSection('dashboard')">Dashboard</button>
-  <button onclick="showSection('activities')">CPE Activities</button>
-  <button onclick="showSection('certifications')">Certifications</button>
-  <button onclick="showSection('mapping')">Mapping</button>
+  <button class="active" data-action="nav" data-section="dashboard">Dashboard</button>
+  <button data-action="nav" data-section="activities">CPE Activities</button>
+  <button data-action="nav" data-section="certifications">Certifications</button>
+  <button data-action="nav" data-section="mapping">Mapping</button>
+  <button data-action="nav" data-section="data">Backup &amp; Data</button>
 </nav>
 
 <main>
+  <div id="global-alerts"></div>
 
   <!-- DASHBOARD -->
   <div id="sec-dashboard" class="section active">
@@ -148,24 +177,28 @@
   <div id="sec-activities" class="section">
     <h2>CPE Activities <span class="badge" id="act-count-badge">0</span></h2>
     <div class="toolbar">
-      <input type="text" id="act-search" placeholder="Search activities…" oninput="renderActivities()">
-      <select id="act-filter-cat" onchange="renderActivities()">
+      <input type="text" id="act-search" placeholder="Search activities…" aria-label="Search activities">
+      <select id="act-filter-cat" aria-label="Filter by category">
         <option value="">All Categories</option>
       </select>
+      <select id="act-filter-year" aria-label="Filter by year">
+        <option value="">All Years</option>
+      </select>
       <div class="spacer"></div>
-      <button class="btn btn-primary" onclick="openActivityModal()">+ Add Activity</button>
+      <button class="btn btn-primary" data-action="add-act">+ Add Activity</button>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th onclick="sortTable('activities','date')">Date <span class="sort-icon">↕</span></th>
-            <th onclick="sortTable('activities','title')">Title <span class="sort-icon">↕</span></th>
-            <th onclick="sortTable('activities','provider')">Provider <span class="sort-icon">↕</span></th>
-            <th onclick="sortTable('activities','category')">Category <span class="sort-icon">↕</span></th>
-            <th onclick="sortTable('activities','hours')">Hours <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-action="sort" data-col="date">Date <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-action="sort" data-col="title">Title <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-action="sort" data-col="provider">Provider <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-action="sort" data-col="category">Category <span class="sort-icon">↕</span></th>
+            <th class="sortable" data-action="sort" data-col="hours">Hours <span class="sort-icon">↕</span></th>
             <th>Description</th>
             <th>Evidence</th>
+            <th>Mapped To</th>
             <th>Notes</th>
             <th>Actions</th>
           </tr>
@@ -173,9 +206,10 @@
         <tbody id="act-tbody"></tbody>
       </table>
     </div>
+    <div class="table-foot" id="act-foot"></div>
     <div id="act-empty" class="empty" style="display:none">
       <div class="icon">📝</div>
-      <p>No activities yet. Click <strong>+ Add Activity</strong> to get started.</p>
+      <p id="act-empty-msg">No activities yet. Click <strong>+ Add Activity</strong> to get started.</p>
     </div>
   </div>
 
@@ -184,7 +218,7 @@
     <h2>Certifications <span class="badge" id="cert-count-badge">0</span></h2>
     <div class="toolbar">
       <div class="spacer"></div>
-      <button class="btn btn-primary" onclick="openCertModal()">+ Add Certification</button>
+      <button class="btn btn-primary" data-action="add-cert">+ Add Certification</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -214,16 +248,24 @@
   <div id="sec-mapping" class="section">
     <h2>Activity → Certification Mapping <span class="badge" id="map-count-badge">0</span></h2>
     <div class="toolbar">
-      <select id="map-filter-cert" onchange="renderMapping()">
+      <select id="map-filter-cert" aria-label="Filter by certification">
         <option value="">All Certifications</option>
       </select>
-      <select id="map-filter-submitted" onchange="renderMapping()">
+      <select id="map-filter-submitted" aria-label="Filter by submission status">
         <option value="">All Statuses</option>
         <option value="yes">Submitted</option>
         <option value="no">Not Submitted</option>
       </select>
+      <select id="map-filter-evidence" aria-label="Filter by evidence status">
+        <option value="">All Evidence</option>
+        <option value="not_required">Not Required</option>
+        <option value="pending">Pending</option>
+        <option value="attached">Attached</option>
+        <option value="submitted">Submitted</option>
+        <option value="missing">Missing</option>
+      </select>
       <div class="spacer"></div>
-      <button class="btn btn-primary" onclick="openMappingModal()">+ Add Mapping</button>
+      <button class="btn btn-primary" data-action="add-map">+ Add Mapping</button>
     </div>
     <div class="table-wrap">
       <table>
@@ -241,239 +283,209 @@
         <tbody id="map-tbody"></tbody>
       </table>
     </div>
+    <div class="table-foot" id="map-foot"></div>
     <div id="map-empty" class="empty" style="display:none">
       <div class="icon">🔗</div>
-      <p>No mappings yet. Add activities and certifications first, then map them here.</p>
+      <p id="map-empty-msg">No mappings yet. Add activities and certifications first, then map them here.</p>
+    </div>
+  </div>
+
+  <!-- BACKUP & DATA -->
+  <div id="sec-data" class="section">
+    <h2>Backup &amp; Data</h2>
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>💾 Back up</h3>
+        <p>Download everything (activities, certifications, mappings and evidence files) as one JSON file. Keep it somewhere safe, such as a cloud drive.</p>
+        <p id="last-backup" class="text-muted"></p>
+        <div class="btns"><button class="btn btn-primary" data-action="export-json">Download backup (.json)</button></div>
+      </div>
+      <div class="panel">
+        <h3>📥 Restore</h3>
+        <p>Load a backup file. This <strong>replaces</strong> all data currently in this browser. You'll see what the file contains and confirm first.</p>
+        <div class="btns">
+          <button class="btn btn-warn" data-action="import-json">Restore from backup…</button>
+          <input type="file" id="import-input" accept=".json,application/json" style="display:none">
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📄 Spreadsheet export</h3>
+        <p>CSV files for audits, submissions, or your own records. Evidence files are not included in CSV exports.</p>
+        <div class="btns">
+          <button class="btn btn-ghost" data-action="export-csv-act">Activities (.csv)</button>
+          <button class="btn btn-ghost" data-action="export-csv-map">Mappings (.csv)</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📦 Storage</h3>
+        <p id="storage-usage">Calculating…</p>
+        <p>Data is stored only in this browser (localStorage key <code>cpe_tracker_v2</code>). Nothing is sent anywhere.</p>
+        <div class="btns"><button class="btn btn-danger" data-action="clear-all">Erase all data…</button></div>
+      </div>
     </div>
   </div>
 
 </main>
 
 <!-- ACTIVITY MODAL -->
-<div class="modal-overlay" id="act-modal">
+<div class="modal-overlay" id="act-modal" role="dialog" aria-modal="true" aria-labelledby="act-modal-title">
   <div class="modal">
     <h3 id="act-modal-title">Add CPE Activity</h3>
     <div class="form-grid">
       <div>
-        <label>Date *</label>
+        <label for="act-date">Date *</label>
         <input type="date" id="act-date">
       </div>
       <div>
-        <label>Hours *</label>
+        <label for="act-hours">Hours *</label>
         <input type="number" id="act-hours" min="0.25" step="0.25" placeholder="e.g. 1.5">
       </div>
       <div class="full">
-        <label>Title *</label>
-        <input type="text" id="act-title" placeholder="e.g. SANS Webinar: Zero Trust Architecture">
+        <label for="act-title">Title *</label>
+        <input type="text" id="act-title" maxlength="300" placeholder="e.g. SANS Webinar: Zero Trust Architecture">
       </div>
       <div>
-        <label>Provider</label>
-        <input type="text" id="act-provider" placeholder="e.g. SANS Institute">
+        <label for="act-provider">Provider</label>
+        <input type="text" id="act-provider" maxlength="200" placeholder="e.g. SANS Institute">
       </div>
       <div>
-        <label>Category *</label>
-        <select id="act-category">
-          <option value="">Select category…</option>
-          <option>Training / Course</option>
-          <option>Webinar / Seminar</option>
-          <option>Conference</option>
-          <option>Self-Study</option>
-          <option>Research / Writing</option>
-          <option>Volunteer / Teaching</option>
-          <option>Exam / Certification</option>
-          <option>Work Experience</option>
-          <option>Other</option>
-        </select>
+        <label for="act-category">Category *</label>
+        <select id="act-category"></select>
       </div>
       <div class="full">
-        <label>Description</label>
-        <textarea id="act-description" placeholder="Brief description of the activity…"></textarea>
+        <label for="act-description">Description</label>
+        <textarea id="act-description" maxlength="5000" placeholder="Brief description of the activity…"></textarea>
       </div>
       <div>
-        <label>URL / Reference</label>
+        <label for="act-url">URL / Reference</label>
         <input type="url" id="act-url" placeholder="https://…">
       </div>
       <div>
-        <label>Notes</label>
-        <input type="text" id="act-notes" placeholder="Optional notes…">
+        <label for="act-notes">Notes</label>
+        <input type="text" id="act-notes" maxlength="1000" placeholder="Optional notes…">
       </div>
       <div class="full">
         <label>Evidence File</label>
-        <div class="file-zone" id="act-file-zone" onclick="document.getElementById('act-file-input').click()">
+        <div class="file-zone" id="act-file-zone" data-action="pick-file" role="button" tabindex="0">
           <div id="act-file-label">📎 Click to attach evidence file (PDF, image, etc.)</div>
-          <input type="file" id="act-file-input" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.gif,.doc,.docx,.txt,.zip" onchange="handleFileSelect(this)">
         </div>
-        <div id="act-file-preview" style="margin-top:6px;font-size:12px;color:var(--success);display:none"></div>
+        <input type="file" id="act-file-input" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.gif,.doc,.docx,.txt,.zip">
+        <div class="hint" id="act-file-hint">Max 3 MB per file. Everything must fit in the browser's ~5 MB storage, so link large files with the URL field instead.</div>
+        <button class="link-btn" id="act-file-remove" data-action="remove-file" style="display:none;margin-top:6px">Remove attached file</button>
+      </div>
+      <div class="full" id="act-apply-wrap">
+        <label>Apply to certifications</label>
+        <div class="check-list" id="act-apply-list"></div>
+        <div class="hint">Creates a mapping for each ticked certification using the full activity hours. You can adjust eligible hours on the Mapping tab.</div>
+      </div>
+      <div class="full" id="act-mapped-wrap" style="display:none">
+        <label>Mapped to</label>
+        <div id="act-mapped-list" class="text-muted" style="font-size:13px"></div>
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn btn-ghost" onclick="closeModal('act-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveActivity()">Save Activity</button>
+      <button class="btn btn-ghost" data-action="close-modal" data-modal="act-modal">Cancel</button>
+      <button class="btn btn-primary" id="act-save-btn" data-action="save-act">Save Activity</button>
     </div>
   </div>
 </div>
 
 <!-- CERT MODAL -->
-<div class="modal-overlay" id="cert-modal">
+<div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
   <div class="modal">
     <h3 id="cert-modal-title">Add Certification</h3>
     <div style="margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
-      <label>Quick-select a certification</label>
-      <select id="cert-quickpick" onchange="applyQuickPick()" style="width:100%;margin-top:5px">
-        <option value="">— Select to auto-fill fields —</option>
-        <optgroup label="ISC²">
-          <option value="CISSP">CISSP — Certified Information Systems Security Professional</option>
-          <option value="SSCP">SSCP — Systems Security Certified Practitioner</option>
-          <option value="CCSP">CCSP — Certified Cloud Security Professional</option>
-          <option value="CSSLP">CSSLP — Certified Secure Software Lifecycle Professional</option>
-          <option value="CGRC">CGRC — Certified in Governance, Risk and Compliance</option>
-          <option value="CISSP-ISSAP">CISSP-ISSAP — Information Systems Security Architecture Professional</option>
-          <option value="CISSP-ISSEP">CISSP-ISSEP — Information Systems Security Engineering Professional</option>
-          <option value="CISSP-ISSMP">CISSP-ISSMP — Information Systems Security Management Professional</option>
-        </optgroup>
-        <optgroup label="ISACA">
-          <option value="CISM">CISM — Certified Information Security Manager</option>
-          <option value="CISA">CISA — Certified Information Systems Auditor</option>
-          <option value="CRISC">CRISC — Certified in Risk and Information Systems Control</option>
-          <option value="CDPSE">CDPSE — Certified Data Privacy Solutions Engineer</option>
-          <option value="CGEIT">CGEIT — Certified in the Governance of Enterprise IT</option>
-        </optgroup>
-        <optgroup label="CompTIA">
-          <option value="Security+">Security+ (SY0-701)</option>
-          <option value="CySA+">CySA+ — Cybersecurity Analyst</option>
-          <option value="PenTest+">PenTest+</option>
-          <option value="CASP+">CASP+ — Advanced Security Practitioner</option>
-          <option value="Cloud+">Cloud+</option>
-          <option value="Network+">Network+</option>
-        </optgroup>
-        <optgroup label="EC-Council">
-          <option value="CEH">CEH — Certified Ethical Hacker</option>
-          <option value="CPENT">CPENT — Certified Penetration Testing Professional</option>
-          <option value="CHFI">CHFI — Computer Hacking Forensic Investigator</option>
-          <option value="CCISO">CCISO — Certified Chief Information Security Officer</option>
-          <option value="ECSA">ECSA — EC-Council Certified Security Analyst</option>
-        </optgroup>
-        <optgroup label="GIAC / SANS">
-          <option value="GSEC">GSEC — GIAC Security Essentials</option>
-          <option value="GPEN">GPEN — GIAC Penetration Tester</option>
-          <option value="GCIH">GCIH — GIAC Certified Incident Handler</option>
-          <option value="GCIA">GCIA — GIAC Certified Intrusion Analyst</option>
-          <option value="GCFE">GCFE — GIAC Certified Forensic Examiner</option>
-          <option value="GCFA">GCFA — GIAC Certified Forensic Analyst</option>
-          <option value="GWAPT">GWAPT — GIAC Web Application Penetration Tester</option>
-          <option value="GXPN">GXPN — GIAC Exploit Researcher and Advanced Penetration Tester</option>
-          <option value="GREM">GREM — GIAC Reverse Engineering Malware</option>
-          <option value="GSTRT">GSTRT — GIAC Strategic Planning, Policy, and Leadership</option>
-        </optgroup>
-        <optgroup label="Offensive Security">
-          <option value="OSCP">OSCP — Offensive Security Certified Professional</option>
-          <option value="OSEP">OSEP — Offensive Security Experienced Penetration Tester</option>
-          <option value="OSWE">OSWE — Offensive Security Web Expert</option>
-          <option value="OSED">OSED — Offensive Security Exploit Developer</option>
-          <option value="OSEE">OSEE — Offensive Security Exploitation Expert</option>
-        </optgroup>
-        <optgroup label="Cloud Security">
-          <option value="AWS-SAA">AWS Certified Solutions Architect – Associate</option>
-          <option value="AWS-SAP">AWS Certified Solutions Architect – Professional</option>
-          <option value="AWS-SCS">AWS Certified Security – Specialty</option>
-          <option value="AZ-500">Microsoft AZ-500 — Azure Security Engineer</option>
-          <option value="SC-200">Microsoft SC-200 — Security Operations Analyst</option>
-          <option value="SC-300">Microsoft SC-300 — Identity and Access Administrator</option>
-          <option value="GCP-PCSE">Google Professional Cloud Security Engineer</option>
-        </optgroup>
-        <optgroup label="Privacy">
-          <option value="CIPP/US">CIPP/US — Certified Information Privacy Professional (US)</option>
-          <option value="CIPP/E">CIPP/E — Certified Information Privacy Professional (Europe)</option>
-          <option value="CIPM">CIPM — Certified Information Privacy Manager</option>
-          <option value="CIPT">CIPT — Certified Information Privacy Technologist</option>
-          <option value="FIP">FIP — Fellow of Information Privacy</option>
-        </optgroup>
-        <optgroup label="Audit / Risk / Compliance">
-          <option value="CIA">CIA — Certified Internal Auditor</option>
-          <option value="CRMA">CRMA — Certification in Risk Management Assurance</option>
-          <option value="CRCM">CRCM — Certified Regulatory Compliance Manager</option>
-          <option value="CGAP">CGAP — Certified Government Auditing Professional</option>
-        </optgroup>
-        <optgroup label="Other">
-          <option value="CEH-Master">CEH Master</option>
-          <option value="eWPT">eWPT — eLearnSecurity Web Application Penetration Tester</option>
-          <option value="eCPPT">eCPPT — eLearnSecurity Certified Professional Penetration Tester</option>
-          <option value="BTL1">BTL1 — Blue Team Labs Level 1</option>
-          <option value="BTL2">BTL2 — Blue Team Labs Level 2</option>
-        </optgroup>
-      </select>
+      <label for="cert-quickpick">Quick-select a certification</label>
+      <select id="cert-quickpick" style="width:100%;margin-top:5px"></select>
+      <div class="hint">Fills in the name, issuer and CPE rules. Always check the dates against your issuer's portal.</div>
     </div>
     <div class="form-grid">
       <div>
-        <label>Certification Name *</label>
-        <input type="text" id="cert-name" placeholder="e.g. CISSP">
+        <label for="cert-name">Certification Name *</label>
+        <input type="text" id="cert-name" maxlength="200" placeholder="e.g. CISSP">
       </div>
       <div>
-        <label>Issuing Body *</label>
-        <input type="text" id="cert-body" placeholder="e.g. ISC²">
+        <label for="cert-body">Issuing Body *</label>
+        <input type="text" id="cert-body" maxlength="200" placeholder="e.g. ISC2">
       </div>
       <div>
-        <label>Renewal Cycle Start *</label>
+        <label for="cert-start">Renewal Cycle Start *</label>
         <input type="date" id="cert-start">
       </div>
       <div>
-        <label>Renewal Cycle End *</label>
+        <label for="cert-end">Renewal Cycle End *</label>
         <input type="date" id="cert-end">
       </div>
       <div>
-        <label>Annual Minimum (hrs)</label>
-        <input type="number" id="cert-annual-min" min="0" step="1" placeholder="e.g. 40">
+        <label for="cert-cycle-total">Cycle Total (hrs) *</label>
+        <input type="number" id="cert-cycle-total" min="0" step="1" placeholder="e.g. 120">
+        <div class="hint">Use 0 for certifications with no CPE requirement (expiry is still tracked).</div>
       </div>
       <div>
-        <label>Cycle Total (hrs) *</label>
-        <input type="number" id="cert-cycle-total" min="1" step="1" placeholder="e.g. 120">
+        <label for="cert-annual-min">Annual Minimum (hrs)</label>
+        <input type="number" id="cert-annual-min" min="0" step="1" placeholder="e.g. 20">
       </div>
       <div>
-        <label>Fee Due Date</label>
+        <label for="cert-annual-type">Annual minimum is</label>
+        <select id="cert-annual-type">
+          <option value="required">Required</option>
+          <option value="recommended">Recommended only</option>
+        </select>
+      </div>
+      <div>
+        <label for="cert-annual-basis">Annual period</label>
+        <select id="cert-annual-basis">
+          <option value="cycle">Cycle year (from cycle start date)</option>
+          <option value="calendar">Calendar year (Jan–Dec)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cert-fee-date">Fee Due Date</label>
         <input type="date" id="cert-fee-date">
       </div>
       <div>
-        <label>Member/Cert ID</label>
-        <input type="text" id="cert-id" placeholder="Optional ID">
+        <label for="cert-id">Member/Cert ID</label>
+        <input type="text" id="cert-id" maxlength="100" placeholder="Optional ID">
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn btn-ghost" onclick="closeModal('cert-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveCert()">Save Certification</button>
+      <button class="btn btn-ghost" data-action="close-modal" data-modal="cert-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-cert">Save Certification</button>
     </div>
   </div>
 </div>
 
 <!-- MAPPING MODAL -->
-<div class="modal-overlay" id="map-modal">
+<div class="modal-overlay" id="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
   <div class="modal">
     <h3 id="map-modal-title">Add Mapping</h3>
     <div class="form-grid">
       <div class="full">
-        <label>Activity *</label>
+        <label for="map-activity">Activity *</label>
         <select id="map-activity"></select>
       </div>
       <div class="full">
-        <label>Certification *</label>
+        <label for="map-cert">Certification *</label>
         <select id="map-cert"></select>
+        <div class="hint" id="map-cycle-hint"></div>
       </div>
       <div>
-        <label>Eligible Hours *</label>
+        <label for="map-hours">Eligible Hours *</label>
         <input type="number" id="map-hours" min="0.25" step="0.25" placeholder="Hours applicable">
       </div>
       <div>
-        <label>Submitted?</label>
+        <label for="map-submitted">Submitted?</label>
         <select id="map-submitted">
           <option value="no">No</option>
           <option value="yes">Yes</option>
         </select>
       </div>
       <div>
-        <label>Submission Date</label>
+        <label for="map-sub-date">Submission Date</label>
         <input type="date" id="map-sub-date">
       </div>
       <div>
-        <label>Evidence Status</label>
+        <label for="map-evidence">Evidence Status</label>
         <select id="map-evidence">
           <option value="not_required">Not Required</option>
           <option value="pending">Pending</option>
@@ -484,671 +496,1211 @@
       </div>
     </div>
     <div class="form-actions">
-      <button class="btn btn-ghost" onclick="closeModal('map-modal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveMapping()">Save Mapping</button>
+      <button class="btn btn-ghost" data-action="close-modal" data-modal="map-modal">Cancel</button>
+      <button class="btn btn-primary" data-action="save-map">Save Mapping</button>
     </div>
   </div>
 </div>
 
 <!-- EVIDENCE VIEWER MODAL -->
-<div class="modal-overlay" id="evidence-modal">
+<div class="modal-overlay" id="evidence-modal" role="dialog" aria-modal="true" aria-labelledby="ev-modal-title">
   <div class="modal">
     <h3 id="ev-modal-title">Evidence File</h3>
     <div id="ev-modal-body" style="text-align:center; padding:10px 0;"></div>
     <div class="form-actions">
-      <button class="btn btn-ghost" onclick="closeModal('evidence-modal')">Close</button>
-      <button class="btn btn-primary" id="ev-download-btn">Download</button>
+      <button class="btn btn-ghost" data-action="close-modal" data-modal="evidence-modal">Close</button>
+      <button class="btn btn-primary" data-action="ev-download">Download</button>
     </div>
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+'use strict';
+// ─── CONSTANTS ───────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'cpe_tracker_v2';        // unchanged so existing data keeps loading
+const SCHEMA_VERSION = 3;
+const MAX_FILE_BYTES = 3 * 1024 * 1024;      // base64 grows ~33%; a 3 MB file uses ~4 MB of storage
+const NOMINAL_QUOTA_CHARS = 5 * 1024 * 1024; // ≈ what Chrome/Edge allow per origin (measured); others similar
+const DAY_MS = 86400000;
+const CATEGORIES = ['Training / Course','Webinar / Seminar','Conference','Self-Study','Research / Writing','Volunteer / Teaching','Exam / Certification','Work Experience','Other'];
+const CAT_COLORS = {'Training / Course':'chip-blue','Webinar / Seminar':'chip-purple','Conference':'chip-orange','Self-Study':'chip-green','Research / Writing':'chip-green','Volunteer / Teaching':'chip-blue','Exam / Certification':'chip-orange','Work Experience':'chip-gray','Other':'chip-gray'};
+const EVIDENCE = {
+  not_required: { label: 'N/A',        long: 'Not Required', chip: 'chip-gray' },
+  pending:      { label: 'Pending',    long: 'Pending',      chip: 'chip-orange' },
+  attached:     { label: 'Attached',   long: 'Attached',     chip: 'chip-blue' },
+  submitted:    { label: 'Submitted',  long: 'Submitted',    chip: 'chip-green' },
+  missing:      { label: '⚠️ Missing', long: 'Missing',      chip: 'chip-red' },
+};
+const PREVIEWABLE = /^(image\/(png|jpeg|gif|webp)|application\/pdf)$/;
+
 // ─── STATE ───────────────────────────────────────────────────────────────────
+let storageOK = true;       // false if localStorage can't be read at all
+let loadErrorRaw = null;    // unreadable stored data, kept so it is never silently overwritten
 let db = loadDB();
 let editingId = { activities: null, certifications: null, mapping: null };
 let pendingFile = null;
-let sortState = { activities: { col: 'date', dir: 'desc' } };
+let fileReading = false;
+let sortState = { col: 'date', dir: 'desc' };
+let currentSection = 'dashboard';
+let evidenceUrl = null;     // object URL for the open evidence viewer
+let evidenceAct = null;
+
+// ─── DATE HELPERS (all dates are local calendar days, compared as UTC day numbers) ─
+function pad2(n) { return String(n).padStart(2, '0'); }
+function todayStr() { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+function isYMD(s) {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+function dayNum(s) { if (!isYMD(s)) return NaN; const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / DAY_MS; }
+function dayStr(n) { return new Date(n * DAY_MS).toISOString().slice(0, 10); }
+function addDays(s, n) { return dayStr(dayNum(s) + n); }
+function addYears(s, n) {
+  const [y, m, d] = s.split('-').map(Number);
+  let dt = new Date(Date.UTC(y + n, m - 1, d));
+  if (dt.getUTCMonth() !== m - 1) dt = new Date(Date.UTC(y + n, m, 0)); // 29 Feb → 28 Feb
+  return dt.toISOString().slice(0, 10);
+}
+function daysFromToday(s) { return dayNum(s) - dayNum(todayStr()); }
+function minStr(a, b) { return a < b ? a : b; }
+function maxStr(a, b) { return a > b ? a : b; }
+
+// ─── GENERAL HELPERS ─────────────────────────────────────────────────────────
+function esc(v) {
+  if (v === null || v === undefined) return '';
+  return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmt(n) { const r = Math.round((Number(n) || 0) * 100) / 100; return String(r); }
+function fmt1(n) { return (Math.round((Number(n) || 0) * 10) / 10).toFixed(1); }
+function plural(n, w) { return `${n} ${n === 1 ? w : (/[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's')}`; }
+function str(v) { return typeof v === 'string' ? v : (v === null || v === undefined ? '' : String(v)); }
+function nonNeg(v) { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function safeUrl(u) {
+  try { const x = new URL(u); return (x.protocol === 'http:' || x.protocol === 'https:') ? x.href : null; }
+  catch (e) { return null; }
+}
+function fmtBytes(b) { return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : (b / 1024).toFixed(1) + ' KB'; }
+function $(id) { return document.getElementById(id); }
+
+// ─── PERSISTENCE ─────────────────────────────────────────────────────────────
+function emptyDB() {
+  return { schemaVersion: SCHEMA_VERSION, meta: { lastExport: '', lastChange: '' }, activities: [], certifications: [], mapping: [] };
+}
+
+function defaultAnnualBasis(body) { return /isaca|\biia\b|institute of internal auditors/i.test(body || '') ? 'calendar' : 'cycle'; }
+function defaultAnnualType(body) { return /isc\s*2|isc²/i.test(body || '') ? 'recommended' : 'required'; }
+
+function normFile(f) {
+  if (!f || typeof f !== 'object' || typeof f.data !== 'string') return null;
+  const m = /^data:([^;,]*)(;[^,]*)?,/.exec(f.data);
+  if (!m) return null;
+  return { name: str(f.name) || 'evidence', type: str(f.type) || m[1] || 'application/octet-stream', size: nonNeg(f.size), data: f.data };
+}
+
+// Accepts data from any earlier version (or a raw console backup) and returns a clean v3 object.
+function normalizeDB(o) {
+  if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('This is not CertCPE data.');
+  if (o.app === 'CertCPE' && o.data && typeof o.data === 'object') o = o.data; // backup-file wrapper
+  if (!Array.isArray(o.activities) && !Array.isArray(o.certifications) && !Array.isArray(o.mapping)) {
+    throw new Error('No activities, certifications or mappings found.');
+  }
+  const d = emptyDB();
+  const meta = (o.meta && typeof o.meta === 'object') ? o.meta : {};
+  d.meta.lastExport = str(meta.lastExport);
+  d.meta.lastChange = str(meta.lastChange);
+  const arr = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
+  const idFixer = () => { const seen = new Set(); return v => { let id = str(v).trim(); while (!id || seen.has(id)) id = uid(); seen.add(id); return id; }; };
+
+  const aId = idFixer();
+  d.activities = arr(o.activities).map(a => ({
+    id: aId(a.id),
+    date: isYMD(a.date) ? a.date : '',
+    title: str(a.title), provider: str(a.provider), category: str(a.category),
+    hours: nonNeg(a.hours),
+    description: str(a.description), url: str(a.url), notes: str(a.notes),
+    file: normFile(a.file),
+  }));
+  const cId = idFixer();
+  d.certifications = arr(o.certifications).map(c => {
+    const body = str(c.body);
+    return {
+      id: cId(c.id), name: str(c.name), body,
+      start: isYMD(c.start) ? c.start : '', end: isYMD(c.end) ? c.end : '',
+      annualMin: nonNeg(c.annualMin), cycleTotal: nonNeg(c.cycleTotal),
+      annualBasis: (c.annualBasis === 'calendar' || c.annualBasis === 'cycle') ? c.annualBasis : defaultAnnualBasis(body),
+      annualType: (c.annualType === 'required' || c.annualType === 'recommended') ? c.annualType : defaultAnnualType(body),
+      feeDue: isYMD(c.feeDue) ? c.feeDue : '',
+      certId: str(c.certId),
+      sample: c.sample === true,
+    };
+  });
+  const actIds = new Set(d.activities.map(a => a.id)), certIds = new Set(d.certifications.map(c => c.id));
+  const mId = idFixer();
+  d.mapping = arr(o.mapping)
+    .filter(m => actIds.has(str(m.activityId)) && certIds.has(str(m.certId))) // drop orphans
+    .map(m => ({
+      id: mId(m.id), activityId: str(m.activityId), certId: str(m.certId),
+      eligibleHours: nonNeg(m.eligibleHours),
+      submitted: (m.submitted === 'yes' || m.submitted === true) ? 'yes' : 'no',
+      submissionDate: isYMD(m.submissionDate) ? m.submissionDate : '',
+      evidenceStatus: EVIDENCE[m.evidenceStatus] ? m.evidenceStatus : 'pending',
+    }));
+  return d;
+}
+
+function seedDB(d) {
+  // Placeholder cycles: users must replace dates with their real ones (flagged as samples).
+  const y = new Date().getFullYear();
+  const start = `${y}-01-01`, end = `${y + 2}-12-31`;
+  d.certifications = [
+    { name: 'CISSP', body: 'ISC2',  annualMin: 40, cycleTotal: 120, annualBasis: 'cycle',    annualType: 'recommended' },
+    { name: 'CISM',  body: 'ISACA', annualMin: 20, cycleTotal: 120, annualBasis: 'calendar', annualType: 'required' },
+    { name: 'CISA',  body: 'ISACA', annualMin: 20, cycleTotal: 120, annualBasis: 'calendar', annualType: 'required' },
+    { name: 'CRISC', body: 'ISACA', annualMin: 20, cycleTotal: 120, annualBasis: 'calendar', annualType: 'required' },
+  ].map(c => ({ id: uid(), ...c, start, end, feeDue: '', certId: '', sample: true }));
+}
 
 function loadDB() {
+  let raw;
+  try { raw = localStorage.getItem(STORAGE_KEY); }
+  catch (e) { storageOK = false; return emptyDB(); }
+  if (raw === null) {               // first run only: seed sample certifications
+    const seeded = emptyDB();
+    seedDB(seeded);
+    const d = normalizeDB(seeded); // same field order/shape as every other record
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch (e) { /* shown via storage banner */ }
+    return d;
+  }
+  try { return normalizeDB(JSON.parse(raw)); }
+  catch (e) { loadErrorRaw = raw; return emptyDB(); }
+}
+
+// Apply a change, persist it, and roll back if the browser refuses to store it.
+function commit(mutate, okMsg) {
+  if (loadErrorRaw !== null) { toast('⚠️ Saved data could not be read. Download or discard it (banner at top) before making changes.', true); return false; }
+  const before = JSON.stringify(db);
+  mutate(db);
+  db.schemaVersion = SCHEMA_VERSION;
+  db.meta.lastChange = new Date().toISOString();
   try {
-    const raw = localStorage.getItem('cpe_tracker_v2');
-    if (raw) return JSON.parse(raw);
-  } catch(e) {}
-  return { activities: [], certifications: [], mapping: [] };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  } catch (e) {
+    db = JSON.parse(before);
+    const quota = e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014);
+    toast(quota
+      ? '⚠️ Not saved: browser storage is full. Remove or shrink evidence files, or link them by URL instead.'
+      : '⚠️ Not saved: this browser blocked storage (' + (e && e.name || 'error') + ').', true);
+    renderAll();
+    return false;
+  }
+  if (okMsg) toast(okMsg);
+  renderAll();
+  return true;
 }
 
-function saveDB() {
-  localStorage.setItem('cpe_tracker_v2', JSON.stringify(db));
-}
-
-function uid() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-}
-
-// ─── SEED DATA ────────────────────────────────────────────────────────────────
-if (db.certifications.length === 0) {
-  const today = new Date();
-  const y = today.getFullYear();
-  db.certifications = [
-    { id: uid(), name: 'CISSP', body: 'ISC²', start: `${y-1}-01-01`, end: `${y+2}-12-31`, annualMin: 40, cycleTotal: 120, feeDue: `${y}-01-31`, certId: '' },
-    { id: uid(), name: 'CISM', body: 'ISACA', start: `${y-1}-04-01`, end: `${y+2}-03-31`, annualMin: 20, cycleTotal: 120, feeDue: `${y}-04-30`, certId: '' },
-    { id: uid(), name: 'Security+', body: 'CompTIA', start: `${y}-06-01`, end: `${y+3}-05-31`, annualMin: 0, cycleTotal: 50, feeDue: '', certId: '' },
-    { id: uid(), name: 'CySA+', body: 'CompTIA', start: `${y}-06-01`, end: `${y+3}-05-31`, annualMin: 0, cycleTotal: 60, feeDue: '', certId: '' },
-    { id: uid(), name: 'CEH', body: 'EC-Council', start: `${y}-01-01`, end: `${y+2}-12-31`, annualMin: 0, cycleTotal: 120, feeDue: `${y}-12-31`, certId: '' },
-    { id: uid(), name: 'CISA', body: 'ISACA', start: `${y-1}-04-01`, end: `${y+2}-03-31`, annualMin: 20, cycleTotal: 120, feeDue: `${y}-04-30`, certId: '' },
-    { id: uid(), name: 'CRISC', body: 'ISACA', start: `${y-1}-04-01`, end: `${y+2}-03-31`, annualMin: 20, cycleTotal: 120, feeDue: `${y}-04-30`, certId: '' },
-  ];
-  saveDB();
+function storageUsedChars() {
+  try { const r = localStorage.getItem(STORAGE_KEY); return r ? r.length + STORAGE_KEY.length : 0; } catch (e) { return 0; }
 }
 
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
 function showSection(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('sec-' + id).classList.add('active');
-  event.currentTarget.classList.add('active');
-  if (id === 'dashboard') renderDashboard();
-  if (id === 'activities') renderActivities();
-  if (id === 'certifications') renderCertifications();
-  if (id === 'mapping') renderMapping();
+  currentSection = id;
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.section === id));
+  renderAll();
 }
 
 // ─── TOAST ───────────────────────────────────────────────────────────────────
-function toast(msg) {
-  const t = document.getElementById('toast');
+let toastTimer = null;
+function toast(msg, isError) {
+  const t = $('toast');
   t.textContent = msg;
+  t.classList.toggle('error', !!isError);
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), isError ? 6000 : 2500);
 }
 
 // ─── MODAL ───────────────────────────────────────────────────────────────────
+function openModal(id) { $(id).classList.add('open'); const f = $(id).querySelector('input:not([type=hidden]):not([style*="display:none"]), select, textarea'); if (f) setTimeout(() => f.focus(), 0); }
 function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
-  pendingFile = null;
+  $(id).classList.remove('open');
+  if (id === 'act-modal') { pendingFile = null; fileReading = false; $('act-save-btn').disabled = false; }
+  if (id === 'evidence-modal') { if (evidenceUrl) URL.revokeObjectURL(evidenceUrl); evidenceUrl = null; evidenceAct = null; $('ev-modal-body').innerHTML = ''; }
 }
-
 document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+  m.addEventListener('mousedown', e => { if (e.target === m) closeModal(m.id); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const open = document.querySelector('.modal-overlay.open'); if (open) closeModal(open.id); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'act-file-zone') { e.preventDefault(); $('act-file-input').click(); }
 });
 
-// ─── FILE HANDLING ────────────────────────────────────────────────────────────
+// ─── FILE HANDLING ───────────────────────────────────────────────────────────
+function setFileUI(file) {
+  const zone = $('act-file-zone');
+  zone.classList.toggle('has-file', !!file);
+  $('act-file-label').textContent = file
+    ? '✅ ' + file.name + (file.size ? ' (' + fmtBytes(file.size) + ')' : '') + ' — click to replace'
+    : '📎 Click to attach evidence file (PDF, image, etc.)';
+  $('act-file-remove').style.display = file ? 'inline-block' : 'none';
+}
+
 function handleFileSelect(input) {
   const file = input.files[0];
+  input.value = '';
   if (!file) return;
+  if (file.size > MAX_FILE_BYTES) {
+    toast(`⚠️ ${file.name} is ${fmtBytes(file.size)}. The limit is ${fmtBytes(MAX_FILE_BYTES)}; store it in the cloud and use the URL field.`, true);
+    return;
+  }
   const reader = new FileReader();
+  fileReading = true;
+  $('act-save-btn').disabled = true;
+  $('act-file-label').textContent = '⏳ Reading ' + file.name + '…';
   reader.onload = e => {
-    pendingFile = { name: file.name, type: file.type, size: file.size, data: e.target.result };
-    const zone = document.getElementById('act-file-zone');
-    zone.classList.add('has-file');
-    document.getElementById('act-file-label').textContent = '✅ ' + file.name + ' (' + (file.size/1024).toFixed(1) + ' KB)';
+    pendingFile = { name: file.name, type: file.type || 'application/octet-stream', size: file.size, data: e.target.result };
+    fileReading = false; $('act-save-btn').disabled = false;
+    setFileUI(pendingFile);
+  };
+  reader.onerror = () => {
+    fileReading = false; $('act-save-btn').disabled = false;
+    setFileUI(pendingFile);
+    toast('⚠️ Could not read that file.', true);
   };
   reader.readAsDataURL(file);
+}
+
+function dataUrlToBlob(dataUrl, fallbackType) {
+  const comma = dataUrl.indexOf(',');
+  const header = dataUrl.slice(5, comma);
+  const isB64 = /;base64/i.test(header);
+  const type = header.split(';')[0] || fallbackType || 'application/octet-stream';
+  const payload = dataUrl.slice(comma + 1);
+  if (!isB64) return new Blob([decodeURIComponent(payload)], { type });
+  const bin = atob(payload);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type });
 }
 
 function viewEvidence(actId) {
   const act = db.activities.find(a => a.id === actId);
   if (!act || !act.file) return;
-  const body = document.getElementById('ev-modal-body');
-  document.getElementById('ev-modal-title').textContent = act.file.name;
-  if (act.file.type && act.file.type.startsWith('image/')) {
-    body.innerHTML = `<img src="${act.file.data}" style="max-width:100%;border-radius:6px;">`;
-  } else if (act.file.type === 'application/pdf') {
-    body.innerHTML = `<embed src="${act.file.data}" type="application/pdf" width="100%" height="400px">`;
+  let blob;
+  try { blob = dataUrlToBlob(act.file.data, act.file.type); }
+  catch (e) { toast('⚠️ This evidence file is damaged and cannot be opened.', true); return; }
+  if (evidenceUrl) URL.revokeObjectURL(evidenceUrl);
+  evidenceUrl = URL.createObjectURL(blob);
+  evidenceAct = act;
+  $('ev-modal-title').textContent = act.file.name;
+  const body = $('ev-modal-body');
+  body.innerHTML = '';
+  if (PREVIEWABLE.test(blob.type)) {
+    if (blob.type === 'application/pdf') {
+      const fr = document.createElement('iframe');
+      fr.src = evidenceUrl; fr.title = act.file.name;
+      fr.style.cssText = 'width:100%;height:60vh;border:0;border-radius:6px;background:#fff';
+      body.appendChild(fr);
+    } else {
+      const img = document.createElement('img');
+      img.src = evidenceUrl; img.alt = act.file.name;
+      img.style.cssText = 'max-width:100%;border-radius:6px;';
+      body.appendChild(img);
+    }
   } else {
-    body.innerHTML = `<p style="color:var(--text2);padding:20px;">Preview not available for this file type.<br>Use the Download button below.</p>`;
+    body.innerHTML = '<p style="color:var(--text2);padding:20px;">Preview not available for this file type.<br>Use the Download button below.</p>';
   }
-  const dlBtn = document.getElementById('ev-download-btn');
-  dlBtn.onclick = () => {
-    const a = document.createElement('a');
-    a.href = act.file.data;
-    a.download = act.file.name;
-    a.click();
-  };
-  document.getElementById('evidence-modal').classList.add('open');
+  openModal('evidence-modal');
 }
 
-// ─── ACTIVITIES ───────────────────────────────────────────────────────────────
+function downloadEvidence() {
+  if (!evidenceUrl || !evidenceAct) return;
+  const a = document.createElement('a');
+  a.href = evidenceUrl; a.download = evidenceAct.file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ─── ACTIVITIES ──────────────────────────────────────────────────────────────
+function fillCategorySelect(current) {
+  const opts = CATEGORIES.slice();
+  if (current && !opts.includes(current)) opts.push(current); // keep legacy/imported values
+  $('act-category').innerHTML = '<option value="">Select category…</option>' +
+    opts.map(c => `<option value="${esc(c)}"${c === current ? ' selected' : ''}>${esc(c)}</option>`).join('');
+}
+
 function openActivityModal(id) {
   editingId.activities = id || null;
   const act = id ? db.activities.find(a => a.id === id) : null;
-  document.getElementById('act-modal-title').textContent = id ? 'Edit CPE Activity' : 'Add CPE Activity';
-  document.getElementById('act-date').value = act?.date || new Date().toISOString().slice(0,10);
-  document.getElementById('act-title').value = act?.title || '';
-  document.getElementById('act-provider').value = act?.provider || '';
-  document.getElementById('act-category').value = act?.category || '';
-  document.getElementById('act-hours').value = act?.hours || '';
-  document.getElementById('act-description').value = act?.description || '';
-  document.getElementById('act-url').value = act?.url || '';
-  document.getElementById('act-notes').value = act?.notes || '';
-  const zone = document.getElementById('act-file-zone');
-  zone.classList.remove('has-file');
-  document.getElementById('act-file-label').textContent = '📎 Click to attach evidence file (PDF, image, etc.)';
-  document.getElementById('act-file-input').value = '';
-  pendingFile = act?.file || null;
-  if (act?.file) {
-    zone.classList.add('has-file');
-    document.getElementById('act-file-label').textContent = '✅ ' + act.file.name;
+  if (id && !act) return;
+  $('act-modal-title').textContent = act ? 'Edit CPE Activity' : 'Add CPE Activity';
+  $('act-date').value = act ? act.date : todayStr();
+  $('act-title').value = act ? act.title : '';
+  $('act-provider').value = act ? act.provider : '';
+  fillCategorySelect(act ? act.category : '');
+  $('act-hours').value = act ? act.hours : '';
+  $('act-description').value = act ? act.description : '';
+  $('act-url').value = act ? act.url : '';
+  $('act-notes').value = act ? act.notes : '';
+  pendingFile = act ? act.file : null;
+  fileReading = false; $('act-save-btn').disabled = false;
+  setFileUI(pendingFile);
+
+  if (act) {
+    $('act-apply-wrap').style.display = 'none';
+    const mapped = db.mapping.filter(m => m.activityId === act.id).map(m => {
+      const c = db.certifications.find(c => c.id === m.certId);
+      return c ? `${esc(c.name)} (${fmt(m.eligibleHours)}h)` : '';
+    }).filter(Boolean);
+    $('act-mapped-wrap').style.display = 'block';
+    $('act-mapped-list').innerHTML = mapped.length ? mapped.join(', ') + ' — change these on the Mapping tab.' : 'Not mapped to any certification yet. Use the Mapping tab.';
+  } else {
+    $('act-mapped-wrap').style.display = 'none';
+    $('act-apply-wrap').style.display = db.certifications.length ? 'block' : 'none';
+    $('act-apply-list').innerHTML = db.certifications.map(c =>
+      `<label><input type="checkbox" value="${esc(c.id)}"> ${esc(c.name)}</label>`).join('');
   }
-  document.getElementById('act-modal').classList.add('open');
+  openModal('act-modal');
 }
 
 function saveActivity() {
-  const title = document.getElementById('act-title').value.trim();
-  const date = document.getElementById('act-date').value;
-  const hours = parseFloat(document.getElementById('act-hours').value);
-  const category = document.getElementById('act-category').value;
-  if (!title || !date || !hours || !category) { toast('⚠️ Title, date, hours, and category are required.'); return; }
+  if (fileReading) { toast('⏳ Still reading the file, try again in a moment.'); return; }
+  const title = $('act-title').value.trim();
+  const date = $('act-date').value;
+  const hoursRaw = $('act-hours').value;
+  const hours = Number(hoursRaw);
+  const category = $('act-category').value;
+  const url = $('act-url').value.trim();
+  if (!title || !date || hoursRaw === '' || !category) { toast('⚠️ Title, date, hours, and category are required.', true); return; }
+  if (!isYMD(date)) { toast('⚠️ Enter a valid date.', true); return; }
+  if (!Number.isFinite(hours) || hours <= 0 || hours > 1000) { toast('⚠️ Hours must be a number greater than 0 (max 1000).', true); return; }
+  if (url && !safeUrl(url)) { toast('⚠️ The URL must start with http:// or https://', true); return; }
 
+  const editing = editingId.activities;
   const obj = {
-    id: editingId.activities || uid(),
+    id: editing || uid(),
     date, title,
-    provider: document.getElementById('act-provider').value.trim(),
-    category,
-    hours,
-    description: document.getElementById('act-description').value.trim(),
-    url: document.getElementById('act-url').value.trim(),
-    notes: document.getElementById('act-notes').value.trim(),
+    provider: $('act-provider').value.trim(),
+    category, hours,
+    description: $('act-description').value.trim(),
+    url,
+    notes: $('act-notes').value.trim(),
     file: pendingFile || null,
   };
+  const applyTo = editing ? [] : [...$('act-apply-list').querySelectorAll('input:checked')].map(i => i.value);
+  const tooHigh = editing ? db.mapping.filter(m => m.activityId === editing && m.eligibleHours > hours).length : 0;
 
-  if (editingId.activities) {
-    const idx = db.activities.findIndex(a => a.id === editingId.activities);
-    db.activities[idx] = obj;
-  } else {
-    db.activities.push(obj);
-  }
-  saveDB();
+  const ok = commit(d => {
+    if (editing) {
+      const idx = d.activities.findIndex(a => a.id === editing);
+      if (idx >= 0) d.activities[idx] = obj; else d.activities.push(obj);
+    } else {
+      d.activities.push(obj);
+      applyTo.forEach(certId => d.mapping.push({
+        id: uid(), activityId: obj.id, certId, eligibleHours: hours, submitted: 'no', submissionDate: '',
+        evidenceStatus: obj.file ? 'attached' : 'pending',
+      }));
+    }
+  }, editing ? '✅ Activity updated.' : (applyTo.length ? `✅ Activity added and mapped to ${plural(applyTo.length, 'certification')}.` : '✅ Activity added.'));
+  if (!ok) return;
   closeModal('act-modal');
-  renderActivities();
-  toast(editingId.activities ? '✅ Activity updated.' : '✅ Activity added.');
+  if (tooHigh) toast(`⚠️ ${plural(tooHigh, 'mapping')} now claim more hours than this activity has. Check the Mapping tab.`, true);
 }
 
 function deleteActivity(id) {
-  if (!confirm('Delete this activity? Any mappings using it will also be removed.')) return;
-  db.activities = db.activities.filter(a => a.id !== id);
-  db.mapping = db.mapping.filter(m => m.activityId !== id);
-  saveDB();
-  renderActivities();
-  renderMapping();
-  toast('🗑️ Activity deleted.');
+  const n = db.mapping.filter(m => m.activityId === id).length;
+  if (!confirm('Delete this activity?' + (n ? ` Its ${plural(n, 'mapping')} will also be removed.` : ''))) return;
+  commit(d => {
+    d.activities = d.activities.filter(a => a.id !== id);
+    d.mapping = d.mapping.filter(m => m.activityId !== id);
+  }, '🗑️ Activity deleted.');
 }
 
-function sortTable(type, col) {
-  if (!sortState[type]) sortState[type] = { col, dir: 'asc' };
-  else if (sortState[type].col === col) sortState[type].dir = sortState[type].dir === 'asc' ? 'desc' : 'asc';
-  else { sortState[type].col = col; sortState[type].dir = 'asc'; }
-  if (type === 'activities') renderActivities();
+function sortBy(col) {
+  if (sortState.col === col) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+  else { sortState.col = col; sortState.dir = col === 'date' || col === 'hours' ? 'desc' : 'asc'; }
+  renderActivities();
 }
 
 function renderActivities() {
-  const search = document.getElementById('act-search').value.toLowerCase();
-  const catFilter = document.getElementById('act-filter-cat').value;
+  const search = $('act-search').value.trim().toLowerCase();
+  const catSel = $('act-filter-cat'), yearSel = $('act-filter-year');
+  const curCat = catSel.value, curYear = yearSel.value;
 
-  // Update category filter options
   const cats = [...new Set(db.activities.map(a => a.category).filter(Boolean))].sort();
-  const catSel = document.getElementById('act-filter-cat');
-  const curCat = catSel.value;
-  catSel.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option ${c===curCat?'selected':''}>${c}</option>`).join('');
+  catSel.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option value="${esc(c)}"${c === curCat ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const years = [...new Set(db.activities.map(a => a.date.slice(0, 4)).filter(Boolean))].sort().reverse();
+  yearSel.innerHTML = '<option value="">All Years</option>' + years.map(y => `<option value="${esc(y)}"${y === curYear ? ' selected' : ''}>${esc(y)}</option>`).join('');
+  const catFilter = catSel.value, yearFilter = yearSel.value;
 
-  let items = db.activities.filter(a => {
-    const matchSearch = !search || [a.title, a.provider, a.category, a.description, a.notes].join(' ').toLowerCase().includes(search);
-    const matchCat = !catFilter || a.category === catFilter;
-    return matchSearch && matchCat;
+  const items = db.activities.filter(a => {
+    const matchSearch = !search || [a.title, a.provider, a.category, a.description, a.notes, a.url, a.file && a.file.name].join(' ').toLowerCase().includes(search);
+    return matchSearch && (!catFilter || a.category === catFilter) && (!yearFilter || a.date.startsWith(yearFilter));
   });
 
-  const { col, dir } = sortState.activities || { col: 'date', dir: 'desc' };
+  const { col, dir } = sortState;
+  const mul = dir === 'asc' ? 1 : -1;
   items.sort((a, b) => {
-    let va = a[col] ?? '', vb = b[col] ?? '';
-    if (col === 'hours') { va = parseFloat(va); vb = parseFloat(vb); }
-    if (va < vb) return dir === 'asc' ? -1 : 1;
-    if (va > vb) return dir === 'asc' ? 1 : -1;
-    return 0;
+    let va = a[col], vb = b[col];
+    if (col === 'hours') { va = Number(va) || 0; vb = Number(vb) || 0; }
+    else { va = str(va).toLowerCase(); vb = str(vb).toLowerCase(); }
+    if (va < vb) return -1 * mul;
+    if (va > vb) return 1 * mul;
+    return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; // tie-break: newest first
+  });
+  document.querySelectorAll('#sec-activities th.sortable').forEach(th => {
+    const on = th.dataset.col === col;
+    th.classList.toggle('sorted', on);
+    th.querySelector('.sort-icon').textContent = on ? (dir === 'asc' ? '↑' : '↓') : '↕';
   });
 
-  const tbody = document.getElementById('act-tbody');
-  document.getElementById('act-count-badge').textContent = db.activities.length;
-
+  $('act-count-badge').textContent = db.activities.length;
+  const tbody = $('act-tbody');
   if (items.length === 0) {
     tbody.innerHTML = '';
-    document.getElementById('act-empty').style.display = 'block';
+    $('act-foot').textContent = '';
+    $('act-empty-msg').innerHTML = db.activities.length ? 'No activities match your search or filters.' : 'No activities yet. Click <strong>+ Add Activity</strong> to get started.';
+    $('act-empty').style.display = 'block';
     return;
   }
-  document.getElementById('act-empty').style.display = 'none';
+  $('act-empty').style.display = 'none';
+  const totalHours = items.reduce((s, a) => s + a.hours, 0);
+  $('act-foot').textContent = `Showing ${items.length} of ${plural(db.activities.length, 'activity')} · ${fmt(totalHours)} hours`;
 
-  const catColors = {'Training / Course':'chip-blue','Webinar / Seminar':'chip-purple','Conference':'chip-orange','Self-Study':'chip-green','Research / Writing':'chip-green','Volunteer / Teaching':'chip-accent2','Exam / Certification':'chip-orange','Work Experience':'chip-gray','Other':'chip-gray'};
-
-  tbody.innerHTML = items.map(a => `
+  const certName = new Map(db.certifications.map(c => [c.id, c.name]));
+  tbody.innerHTML = items.map(a => {
+    const link = a.url ? safeUrl(a.url) : null;
+    const ev = [];
+    if (a.file) ev.push(`<button class="link-btn" data-action="view-ev" data-id="${esc(a.id)}">📎 ${esc(a.file.name)}</button>`);
+    if (link) ev.push(`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="link-btn">🔗 Link</a>`);
+    else if (a.url) ev.push(`<span class="text-muted" title="${esc(a.url)}">🔗 (invalid link)</span>`);
+    const mapped = db.mapping.filter(m => m.activityId === a.id).map(m => certName.get(m.certId)).filter(Boolean);
+    return `
     <tr>
-      <td style="white-space:nowrap">${a.date}</td>
+      <td style="white-space:nowrap">${esc(a.date || '—')}</td>
       <td><strong>${esc(a.title)}</strong></td>
       <td>${esc(a.provider || '—')}</td>
-      <td><span class="chip ${catColors[a.category]||'chip-gray'}">${esc(a.category)}</span></td>
-      <td><strong>${a.hours}</strong></td>
+      <td><span class="chip ${CAT_COLORS[a.category] || 'chip-gray'}">${esc(a.category || '—')}</span></td>
+      <td><strong>${esc(fmt(a.hours))}</strong></td>
       <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(a.description)}">${esc(a.description || '—')}</td>
-      <td>${a.file
-        ? `<button class="link-btn" onclick="viewEvidence('${a.id}')">📎 ${esc(a.file.name)}</button>`
-        : (a.url ? `<a href="${esc(a.url)}" target="_blank" class="link-btn">🔗 Link</a>` : '<span class="text-muted">—</span>')
-      }</td>
-      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.notes || '—')}</td>
+      <td>${ev.length ? ev.join('<br>') : '<span class="text-muted">—</span>'}</td>
+      <td>${mapped.length ? mapped.map(n => `<span class="chip chip-blue">${esc(n)}</span>`).join(' ') : '<span class="text-muted">—</span>'}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(a.notes)}">${esc(a.notes || '—')}</td>
       <td><div class="actions">
-        <button class="icon-btn" title="Edit" onclick="openActivityModal('${a.id}')">✏️</button>
-        <button class="icon-btn" title="Delete" onclick="deleteActivity('${a.id}')">🗑️</button>
+        <button class="icon-btn" title="Edit" aria-label="Edit activity" data-action="edit-act" data-id="${esc(a.id)}">✏️</button>
+        <button class="icon-btn" title="Delete" aria-label="Delete activity" data-action="del-act" data-id="${esc(a.id)}">🗑️</button>
       </div></td>
-    </tr>
-  `).join('');
-}
-
-// ─── CERTIFICATIONS ───────────────────────────────────────────────────────────
-function openCertModal(id) {
-  editingId.certifications = id || null;
-  const cert = id ? db.certifications.find(c => c.id === id) : null;
-  document.getElementById('cert-modal-title').textContent = id ? 'Edit Certification' : 'Add Certification';
-  document.getElementById('cert-quickpick').value = '';
-  document.getElementById('cert-name').value = cert?.name || '';
-  document.getElementById('cert-body').value = cert?.body || '';
-  document.getElementById('cert-start').value = cert?.start || '';
-  document.getElementById('cert-end').value = cert?.end || '';
-  document.getElementById('cert-annual-min').value = cert?.annualMin || '';
-  document.getElementById('cert-cycle-total').value = cert?.cycleTotal || '';
-  document.getElementById('cert-fee-date').value = cert?.feeDue || '';
-  document.getElementById('cert-id').value = cert?.certId || '';
-  document.getElementById('cert-modal').classList.add('open');
-}
-
-function saveCert() {
-  const name = document.getElementById('cert-name').value.trim();
-  const body = document.getElementById('cert-body').value.trim();
-  const start = document.getElementById('cert-start').value;
-  const end = document.getElementById('cert-end').value;
-  const cycleTotal = parseInt(document.getElementById('cert-cycle-total').value);
-  if (!name || !body || !start || !end || !cycleTotal) { toast('⚠️ Name, body, cycle dates, and total hours are required.'); return; }
-
-  const obj = {
-    id: editingId.certifications || uid(),
-    name, body, start, end,
-    annualMin: parseInt(document.getElementById('cert-annual-min').value) || 0,
-    cycleTotal,
-    feeDue: document.getElementById('cert-fee-date').value,
-    certId: document.getElementById('cert-id').value.trim(),
-  };
-
-  if (editingId.certifications) {
-    const idx = db.certifications.findIndex(c => c.id === editingId.certifications);
-    db.certifications[idx] = obj;
-  } else {
-    db.certifications.push(obj);
-  }
-  saveDB();
-  closeModal('cert-modal');
-  renderCertifications();
-  toast(editingId.certifications ? '✅ Certification updated.' : '✅ Certification added.');
-}
-
-function deleteCert(id) {
-  if (!confirm('Delete this certification? All associated mappings will also be removed.')) return;
-  db.certifications = db.certifications.filter(c => c.id !== id);
-  db.mapping = db.mapping.filter(m => m.certId !== id);
-  saveDB();
-  renderCertifications();
-  renderMapping();
-  toast('🗑️ Certification deleted.');
-}
-
-function renderCertifications() {
-  const today = new Date();
-  document.getElementById('cert-count-badge').textContent = db.certifications.length;
-  const tbody = document.getElementById('cert-tbody');
-
-  if (db.certifications.length === 0) {
-    tbody.innerHTML = '';
-    document.getElementById('cert-empty').style.display = 'block';
-    return;
-  }
-  document.getElementById('cert-empty').style.display = 'none';
-
-  tbody.innerHTML = db.certifications.map(c => {
-    const end = new Date(c.end);
-    const daysLeft = Math.round((end - today) / 86400000);
-    let statusChip;
-    if (daysLeft < 0) statusChip = '<span class="chip chip-red">Expired</span>';
-    else if (daysLeft < 90) statusChip = `<span class="chip chip-orange">Expires in ${daysLeft}d</span>`;
-    else statusChip = '<span class="chip chip-green">Active</span>';
-
-    return `
-      <tr>
-        <td><strong>${esc(c.name)}</strong>${c.certId ? `<br><span class="text-muted" style="font-size:11px">${esc(c.certId)}</span>` : ''}</td>
-        <td>${esc(c.body)}</td>
-        <td>${c.start}</td>
-        <td>${c.end}</td>
-        <td>${c.annualMin || '—'}</td>
-        <td>${c.cycleTotal}</td>
-        <td>${c.feeDue || '—'}</td>
-        <td>${statusChip}</td>
-        <td><div class="actions">
-          <button class="icon-btn" title="Edit" onclick="openCertModal('${c.id}')">✏️</button>
-          <button class="icon-btn" title="Delete" onclick="deleteCert('${c.id}')">🗑️</button>
-        </div></td>
-      </tr>`;
+    </tr>`;
   }).join('');
 }
 
+// ─── CERTIFICATIONS ──────────────────────────────────────────────────────────
+function openCertModal(id) {
+  editingId.certifications = id || null;
+  const cert = id ? db.certifications.find(c => c.id === id) : null;
+  if (id && !cert) return;
+  $('cert-modal-title').textContent = cert ? 'Edit Certification' : 'Add Certification';
+  $('cert-quickpick').value = '';
+  $('cert-name').value = cert ? cert.name : '';
+  $('cert-body').value = cert ? cert.body : '';
+  $('cert-start').value = cert ? cert.start : '';
+  $('cert-end').value = cert ? cert.end : '';
+  $('cert-annual-min').value = cert && cert.annualMin ? cert.annualMin : '';
+  $('cert-cycle-total').value = cert ? cert.cycleTotal : '';
+  $('cert-annual-type').value = cert ? cert.annualType : 'required';
+  $('cert-annual-basis').value = cert ? cert.annualBasis : 'cycle';
+  $('cert-fee-date').value = cert ? cert.feeDue : '';
+  $('cert-id').value = cert ? cert.certId : '';
+  openModal('cert-modal');
+}
+
+function saveCert() {
+  const name = $('cert-name').value.trim();
+  const body = $('cert-body').value.trim();
+  const start = $('cert-start').value;
+  const end = $('cert-end').value;
+  const totalRaw = $('cert-cycle-total').value;
+  const cycleTotal = Number(totalRaw);
+  const minRaw = $('cert-annual-min').value;
+  const annualMin = minRaw === '' ? 0 : Number(minRaw);
+  const feeDue = $('cert-fee-date').value;
+  if (!name || !body || !start || !end || totalRaw === '') { toast('⚠️ Name, body, cycle dates, and cycle total are required.', true); return; }
+  if (!isYMD(start) || !isYMD(end)) { toast('⚠️ Enter valid cycle dates.', true); return; }
+  if (end <= start) { toast('⚠️ Cycle end must be after cycle start.', true); return; }
+  if (!Number.isFinite(cycleTotal) || cycleTotal < 0) { toast('⚠️ Cycle total must be 0 or more.', true); return; }
+  if (!Number.isFinite(annualMin) || annualMin < 0) { toast('⚠️ Annual minimum must be 0 or more.', true); return; }
+  if (cycleTotal > 0 && annualMin > cycleTotal) { toast('⚠️ Annual minimum cannot exceed the cycle total.', true); return; }
+  if (feeDue && !isYMD(feeDue)) { toast('⚠️ Enter a valid fee due date.', true); return; }
+
+  const editing = editingId.certifications;
+  const obj = {
+    id: editing || uid(),
+    name, body, start, end, annualMin, cycleTotal,
+    annualBasis: $('cert-annual-basis').value === 'calendar' ? 'calendar' : 'cycle',
+    annualType: $('cert-annual-type').value === 'recommended' ? 'recommended' : 'required',
+    feeDue, certId: $('cert-id').value.trim(),
+    sample: false,
+  };
+  const ok = commit(d => {
+    if (editing) {
+      const idx = d.certifications.findIndex(c => c.id === editing);
+      if (idx >= 0) d.certifications[idx] = obj; else d.certifications.push(obj);
+    } else d.certifications.push(obj);
+  }, editing ? '✅ Certification updated.' : '✅ Certification added.');
+  if (ok) closeModal('cert-modal');
+}
+
+function deleteCert(id) {
+  const n = db.mapping.filter(m => m.certId === id).length;
+  if (!confirm('Delete this certification?' + (n ? ` Its ${plural(n, 'mapping')} will also be removed (the activities are kept).` : ''))) return;
+  commit(d => {
+    d.certifications = d.certifications.filter(c => c.id !== id);
+    d.mapping = d.mapping.filter(m => m.certId !== id);
+  }, '🗑️ Certification deleted.');
+}
+
+function certStatusChip(c) {
+  if (!isYMD(c.start) || !isYMD(c.end)) return '<span class="chip chip-red">Check dates</span>';
+  const left = daysFromToday(c.end);
+  if (left < 0) return '<span class="chip chip-red">Expired</span>';
+  if (daysFromToday(c.start) > 0) return '<span class="chip chip-gray">Not started</span>';
+  if (left <= 90) return `<span class="chip chip-orange">Expires in ${left}d</span>`;
+  return '<span class="chip chip-green">Active</span>';
+}
+
+function renderCertifications() {
+  $('cert-count-badge').textContent = db.certifications.length;
+  const tbody = $('cert-tbody');
+  if (db.certifications.length === 0) {
+    tbody.innerHTML = '';
+    $('cert-empty').style.display = 'block';
+    return;
+  }
+  $('cert-empty').style.display = 'none';
+  tbody.innerHTML = db.certifications.map(c => `
+      <tr>
+        <td><strong>${esc(c.name)}</strong>${c.sample ? ' <span class="chip chip-gray" title="Sample dates — edit to match your certification">sample</span>' : ''}${c.certId ? `<br><span class="text-muted" style="font-size:11px">${esc(c.certId)}</span>` : ''}</td>
+        <td>${esc(c.body)}</td>
+        <td>${esc(c.start || '—')}</td>
+        <td>${esc(c.end || '—')}</td>
+        <td>${c.annualMin ? esc(fmt(c.annualMin)) + `<br><span class="text-muted" style="font-size:11px">${c.annualType === 'recommended' ? 'recommended' : 'required'} · ${c.annualBasis === 'calendar' ? 'calendar yr' : 'cycle yr'}</span>` : '—'}</td>
+        <td>${c.cycleTotal ? esc(fmt(c.cycleTotal)) : '<span class="text-muted">none</span>'}</td>
+        <td>${esc(c.feeDue || '—')}</td>
+        <td>${certStatusChip(c)}</td>
+        <td><div class="actions">
+          <button class="icon-btn" title="Edit" aria-label="Edit certification" data-action="edit-cert" data-id="${esc(c.id)}">✏️</button>
+          <button class="icon-btn" title="Delete" aria-label="Delete certification" data-action="del-cert" data-id="${esc(c.id)}">🗑️</button>
+        </div></td>
+      </tr>`).join('');
+}
+
 // ─── MAPPING ─────────────────────────────────────────────────────────────────
+function activitiesNewestFirst() { return db.activities.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); }
+
+function updateMapHints() {
+  const act = db.activities.find(a => a.id === $('map-activity').value);
+  const cert = db.certifications.find(c => c.id === $('map-cert').value);
+  let hint = '';
+  if (act && cert && isYMD(cert.start) && isYMD(cert.end) && act.date && (act.date < cert.start || act.date > cert.end)) {
+    hint = `⚠️ ${act.date} is outside this certification's cycle (${cert.start} → ${cert.end}), so these hours won't count toward it on the dashboard.`;
+  }
+  $('map-cycle-hint').textContent = hint;
+  $('map-cycle-hint').style.color = hint ? 'var(--warn)' : '';
+}
+
 function openMappingModal(id) {
   editingId.mapping = id || null;
   const map = id ? db.mapping.find(m => m.id === id) : null;
-  document.getElementById('map-modal-title').textContent = id ? 'Edit Mapping' : 'Add Mapping';
+  if (id && !map) return;
+  if (!map && (!db.activities.length || !db.certifications.length)) {
+    toast('⚠️ Add at least one activity and one certification first.', true);
+    return;
+  }
+  $('map-modal-title').textContent = map ? 'Edit Mapping' : 'Add Mapping';
 
-  const actSel = document.getElementById('map-activity');
-  actSel.innerHTML = db.activities.map(a => `<option value="${a.id}" ${map?.activityId===a.id?'selected':''}>${a.date} — ${esc(a.title)} (${a.hours}h)</option>`).join('');
-  if (!actSel.innerHTML) actSel.innerHTML = '<option>No activities yet</option>';
+  const actSel = $('map-activity');
+  actSel.innerHTML = activitiesNewestFirst().map(a =>
+    `<option value="${esc(a.id)}"${map && map.activityId === a.id ? ' selected' : ''}>${esc(a.date)} — ${esc(a.title)} (${esc(fmt(a.hours))}h)</option>`).join('');
+  const certSel = $('map-cert');
+  certSel.innerHTML = db.certifications.map(c =>
+    `<option value="${esc(c.id)}"${map && map.certId === c.id ? ' selected' : ''}>${esc(c.name)} (${esc(c.body)})</option>`).join('');
 
-  const certSel = document.getElementById('map-cert');
-  certSel.innerHTML = db.certifications.map(c => `<option value="${c.id}" ${map?.certId===c.id?'selected':''}>${esc(c.name)} (${c.body})</option>`).join('');
-  if (!certSel.innerHTML) certSel.innerHTML = '<option>No certifications yet</option>';
+  const selAct = () => db.activities.find(a => a.id === actSel.value);
+  $('map-hours').value = map ? map.eligibleHours : (selAct() ? selAct().hours : '');
+  $('map-submitted').value = map ? map.submitted : 'no';
+  $('map-sub-date').value = map ? map.submissionDate : '';
+  $('map-evidence').value = map ? map.evidenceStatus : (selAct() && selAct().file ? 'attached' : 'pending');
 
-  document.getElementById('map-hours').value = map?.eligibleHours || (db.activities[0]?.hours || '');
-  document.getElementById('map-submitted').value = map?.submitted || 'no';
-  document.getElementById('map-sub-date').value = map?.submissionDate || '';
-  document.getElementById('map-evidence').value = map?.evidenceStatus || 'pending';
-
-  // Auto-fill hours when activity changes
   actSel.onchange = () => {
-    const act = db.activities.find(a => a.id === actSel.value);
-    if (act) document.getElementById('map-hours').value = act.hours;
+    const act = selAct();
+    if (act) {
+      $('map-hours').value = act.hours;
+      if (!editingId.mapping) $('map-evidence').value = act.file ? 'attached' : 'pending';
+    }
+    updateMapHints();
   };
-
-  document.getElementById('map-modal').classList.add('open');
+  certSel.onchange = updateMapHints;
+  $('map-submitted').onchange = () => { if ($('map-submitted').value === 'yes' && !$('map-sub-date').value) $('map-sub-date').value = todayStr(); };
+  updateMapHints();
+  openModal('map-modal');
 }
 
 function saveMapping() {
-  const activityId = document.getElementById('map-activity').value;
-  const certId = document.getElementById('map-cert').value;
-  const eligibleHours = parseFloat(document.getElementById('map-hours').value);
-  if (!activityId || !certId || !eligibleHours) { toast('⚠️ Activity, certification, and eligible hours are required.'); return; }
+  const activityId = $('map-activity').value;
+  const certId = $('map-cert').value;
+  const hoursRaw = $('map-hours').value;
+  const eligibleHours = Number(hoursRaw);
+  const act = db.activities.find(a => a.id === activityId);
+  const cert = db.certifications.find(c => c.id === certId);
+  if (!act || !cert || hoursRaw === '') { toast('⚠️ Activity, certification, and eligible hours are required.', true); return; }
+  if (!Number.isFinite(eligibleHours) || eligibleHours <= 0) { toast('⚠️ Eligible hours must be greater than 0.', true); return; }
+  if (eligibleHours > act.hours) { toast(`⚠️ Eligible hours can't exceed the activity's ${fmt(act.hours)} hours.`, true); return; }
+  const subDate = $('map-sub-date').value;
+  if (subDate && !isYMD(subDate)) { toast('⚠️ Enter a valid submission date.', true); return; }
 
-  // Check for duplicate (different id)
-  const dup = db.mapping.find(m => m.activityId === activityId && m.certId === certId && m.id !== editingId.mapping);
-  if (dup) { toast('⚠️ This activity is already mapped to that certification.'); return; }
+  const editing = editingId.mapping;
+  const dup = db.mapping.find(m => m.activityId === activityId && m.certId === certId && m.id !== editing);
+  if (dup) { toast('⚠️ This activity is already mapped to that certification.', true); return; }
 
   const obj = {
-    id: editingId.mapping || uid(),
+    id: editing || uid(),
     activityId, certId, eligibleHours,
-    submitted: document.getElementById('map-submitted').value,
-    submissionDate: document.getElementById('map-sub-date').value,
-    evidenceStatus: document.getElementById('map-evidence').value,
+    submitted: $('map-submitted').value === 'yes' ? 'yes' : 'no',
+    submissionDate: subDate,
+    evidenceStatus: EVIDENCE[$('map-evidence').value] ? $('map-evidence').value : 'pending',
   };
-
-  if (editingId.mapping) {
-    const idx = db.mapping.findIndex(m => m.id === editingId.mapping);
-    db.mapping[idx] = obj;
-  } else {
-    db.mapping.push(obj);
-  }
-  saveDB();
-  closeModal('map-modal');
-  renderMapping();
-  toast(editingId.mapping ? '✅ Mapping updated.' : '✅ Mapping added.');
+  const ok = commit(d => {
+    if (editing) {
+      const idx = d.mapping.findIndex(m => m.id === editing);
+      if (idx >= 0) d.mapping[idx] = obj; else d.mapping.push(obj);
+    } else d.mapping.push(obj);
+  }, editing ? '✅ Mapping updated.' : '✅ Mapping added.');
+  if (ok) closeModal('map-modal');
 }
 
 function deleteMapping(id) {
-  if (!confirm('Remove this mapping?')) return;
-  db.mapping = db.mapping.filter(m => m.id !== id);
-  saveDB();
-  renderMapping();
-  toast('🗑️ Mapping removed.');
+  if (!confirm('Remove this mapping? The activity itself is kept.')) return;
+  commit(d => { d.mapping = d.mapping.filter(m => m.id !== id); }, '🗑️ Mapping removed.');
 }
 
 function renderMapping() {
-  const certFilter = document.getElementById('map-filter-cert').value;
-  const subFilter = document.getElementById('map-filter-submitted').value;
-
-  // Update cert filter
-  const certSel = document.getElementById('map-filter-cert');
+  const certSel = $('map-filter-cert');
   const curCert = certSel.value;
-  certSel.innerHTML = '<option value="">All Certifications</option>' + db.certifications.map(c => `<option value="${c.id}" ${c.id===curCert?'selected':''}>${esc(c.name)}</option>`).join('');
+  certSel.innerHTML = '<option value="">All Certifications</option>' + db.certifications.map(c => `<option value="${esc(c.id)}"${c.id === curCert ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  const certFilter = certSel.value;
+  const subFilter = $('map-filter-submitted').value;
+  const evFilter = $('map-filter-evidence').value;
 
-  let items = db.mapping.filter(m => {
-    const matchCert = !certFilter || m.certId === certFilter;
-    const matchSub = !subFilter || m.submitted === subFilter;
-    return matchCert && matchSub;
+  const actById = new Map(db.activities.map(a => [a.id, a]));
+  const certById = new Map(db.certifications.map(c => [c.id, c]));
+  const items = db.mapping.filter(m =>
+    actById.has(m.activityId) && certById.has(m.certId) &&
+    (!certFilter || m.certId === certFilter) && (!subFilter || m.submitted === subFilter) && (!evFilter || m.evidenceStatus === evFilter)
+  ).sort((a, b) => {
+    const da = actById.get(a.activityId).date, dbb = actById.get(b.activityId).date;
+    return da < dbb ? 1 : da > dbb ? -1 : 0;
   });
 
-  document.getElementById('map-count-badge').textContent = db.mapping.length;
-  const tbody = document.getElementById('map-tbody');
-
+  $('map-count-badge').textContent = db.mapping.length;
+  const tbody = $('map-tbody');
   if (items.length === 0) {
     tbody.innerHTML = '';
-    document.getElementById('map-empty').style.display = 'block';
+    $('map-foot').textContent = '';
+    $('map-empty-msg').textContent = db.mapping.length ? 'No mappings match these filters.' : 'No mappings yet. Add activities and certifications first, then map them here.';
+    $('map-empty').style.display = 'block';
     return;
   }
-  document.getElementById('map-empty').style.display = 'none';
-
-  const evColors = { pending:'chip-orange', attached:'chip-blue', submitted:'chip-green', missing:'chip-red', not_required:'chip-gray' };
-  const evLabels = { pending:'Pending', attached:'Attached', submitted:'Submitted', missing:'⚠️ Missing', not_required:'N/A' };
+  $('map-empty').style.display = 'none';
+  $('map-foot').textContent = `Showing ${plural(items.length, 'mapping')} · ${fmt(items.reduce((s, m) => s + m.eligibleHours, 0))} eligible hours`;
 
   tbody.innerHTML = items.map(m => {
-    const act = db.activities.find(a => a.id === m.activityId);
-    const cert = db.certifications.find(c => c.id === m.certId);
-    if (!act || !cert) return '';
+    const act = actById.get(m.activityId);
+    const cert = certById.get(m.certId);
+    const ev = EVIDENCE[m.evidenceStatus] || EVIDENCE.pending;
+    const warns = [];
+    if (m.eligibleHours > act.hours) warns.push(`more than the activity's ${fmt(act.hours)}h`);
+    if (isYMD(cert.start) && isYMD(cert.end) && act.date && (act.date < cert.start || act.date > cert.end)) warns.push('outside the cycle');
     return `
       <tr>
         <td>
           <strong>${esc(act.title)}</strong><br>
-          <span class="text-muted" style="font-size:11px">${act.date} · ${act.hours}h · ${esc(act.category)}</span>
+          <span class="text-muted" style="font-size:11px">${esc(act.date)} · ${esc(fmt(act.hours))}h · ${esc(act.category)}${act.file ? ' · 📎' : ''}</span>
         </td>
         <td><strong>${esc(cert.name)}</strong><br><span class="text-muted" style="font-size:11px">${esc(cert.body)}</span></td>
-        <td><strong>${m.eligibleHours}h</strong></td>
-        <td>${m.submitted === 'yes'
-          ? '<span class="chip chip-green">Yes</span>'
-          : '<span class="chip chip-gray">No</span>'}</td>
-        <td>${m.submissionDate || '—'}</td>
-        <td><span class="chip ${evColors[m.evidenceStatus]||'chip-gray'}">${evLabels[m.evidenceStatus]||m.evidenceStatus}</span></td>
+        <td><strong>${esc(fmt(m.eligibleHours))}h</strong>${warns.length ? `<br><span class="text-warn" style="font-size:11px">⚠️ ${esc(warns.join('; '))}</span>` : ''}</td>
+        <td>${m.submitted === 'yes' ? '<span class="chip chip-green">Yes</span>' : '<span class="chip chip-gray">No</span>'}</td>
+        <td>${esc(m.submissionDate || '—')}</td>
+        <td><span class="chip ${ev.chip}">${esc(ev.label)}</span></td>
         <td><div class="actions">
-          <button class="icon-btn" title="Edit" onclick="openMappingModal('${m.id}')">✏️</button>
-          <button class="icon-btn" title="Delete" onclick="deleteMapping('${m.id}')">🗑️</button>
+          <button class="icon-btn" title="Edit" aria-label="Edit mapping" data-action="edit-map" data-id="${esc(m.id)}">✏️</button>
+          <button class="icon-btn" title="Delete" aria-label="Delete mapping" data-action="del-map" data-id="${esc(m.id)}">🗑️</button>
         </div></td>
       </tr>`;
   }).join('');
 }
 
-// ─── DASHBOARD ────────────────────────────────────────────────────────────────
-function renderDashboard() {
-  const today = new Date();
-  const certs = db.certifications;
-  document.getElementById('dash-cert-count').textContent = certs.length + ' cert' + (certs.length !== 1 ? 's' : '');
-
-  // Alerts
-  const alertsEl = document.getElementById('dash-alerts');
-  const alerts = [];
-  certs.forEach(c => {
-    const daysToFee = c.feeDue ? Math.round((new Date(c.feeDue) - today) / 86400000) : null;
-    if (daysToFee !== null && daysToFee >= 0 && daysToFee <= 60) {
-      alerts.push(`${c.name} renewal fee due in <strong>${daysToFee} days</strong> (${c.feeDue})`);
+// ─── CALCULATIONS ────────────────────────────────────────────────────────────
+// Annual periods inside a cycle: either years counted from the cycle start date,
+// or calendar years (Jan 1 – Dec 31) clipped to the cycle.
+function annualPeriods(cert) {
+  const out = [];
+  if (!isYMD(cert.start) || !isYMD(cert.end) || cert.end < cert.start) return out;
+  if (cert.annualBasis === 'calendar') {
+    for (let y = +cert.start.slice(0, 4); y <= +cert.end.slice(0, 4); y++) {
+      const ys = `${y}-01-01`, ye = `${y}-12-31`;
+      const ps = maxStr(cert.start, ys), pe = minStr(cert.end, ye);
+      out.push({ label: String(y), start: ps, end: pe, partial: ps !== ys || pe !== ye });
     }
-    const daysToExpiry = Math.round((new Date(c.end) - today) / 86400000);
-    if (daysToExpiry >= 0 && daysToExpiry <= 90) {
-      alerts.push(`${c.name} certification expires in <strong>${daysToExpiry} days</strong> (${c.end})`);
+  } else {
+    for (let k = 0; k < 50; k++) {
+      const ps = addYears(cert.start, k);
+      if (ps > cert.end) break;
+      const fullEnd = addDays(addYears(cert.start, k + 1), -1);
+      out.push({ label: `Year ${k + 1}`, start: ps, end: minStr(cert.end, fullEnd), partial: fullEnd > cert.end });
+    }
+  }
+  return out;
+}
+
+function certStats(cert) {
+  const today = todayStr();
+  const validDates = isYMD(cert.start) && isYMD(cert.end) && cert.end >= cert.start;
+  const actById = new Map(db.activities.map(a => [a.id, a]));
+  const rows = [];
+  let earned = 0, submitted = 0, outside = 0, missingEvidence = 0;
+  for (const m of db.mapping) {
+    if (m.certId !== cert.id) continue;
+    const act = actById.get(m.activityId);
+    if (!act) continue;
+    if (m.evidenceStatus === 'missing') missingEvidence++;
+    if (validDates && act.date >= cert.start && act.date <= cert.end) {
+      earned += m.eligibleHours;
+      if (m.submitted === 'yes') submitted += m.eligibleHours;
+      rows.push({ date: act.date, hours: m.eligibleHours });
+    } else outside += m.eligibleHours;
+  }
+  const s = { validDates, earned, submitted, outside, missingEvidence, remaining: Math.max(0, cert.cycleTotal - earned) };
+  if (!validDates) return s;
+
+  const total = dayNum(cert.end) - dayNum(cert.start) + 1;
+  const elapsed = Math.min(Math.max(dayNum(today) - dayNum(cert.start) + 1, 0), total);
+  s.daysLeft = dayNum(cert.end) - dayNum(today);
+  s.notStarted = today < cert.start;
+  s.expired = today > cert.end;
+  s.expected = cert.cycleTotal * elapsed / total;   // straight-line pace target for today
+  s.paceDelta = earned - s.expected;                // + ahead, − behind
+  const daysRemaining = Math.max(s.daysLeft + 1, 0);
+  s.perMonth = (!s.expired && s.remaining > 0 && daysRemaining > 0) ? s.remaining / (daysRemaining / 30.4375) : 0;
+
+  s.periods = cert.annualMin > 0 ? annualPeriods(cert).map(p => {
+    const h = rows.filter(r => r.date >= p.start && r.date <= p.end).reduce((t, r) => t + r.hours, 0);
+    const state = today > p.end ? 'past' : today < p.start ? 'future' : 'current';
+    return { ...p, earned: h, state, met: h >= cert.annualMin, daysLeft: dayNum(p.end) - dayNum(today) };
+  }) : [];
+  return s;
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────────
+function renderGlobalAlerts() {
+  const el = $('global-alerts');
+  const out = [];
+  if (loadErrorRaw !== null) {
+    out.push(`<div class="alert-banner danger">⛔ Your saved data could not be read (it may be damaged). Nothing has been changed. Download it to keep a copy, then discard it to continue.
+      <button class="btn btn-ghost" data-action="dl-corrupt">Download raw data</button>
+      <button class="btn btn-danger" data-action="discard-corrupt">Discard and start fresh</button></div>`);
+  }
+  if (!storageOK) {
+    out.push('<div class="alert-banner danger">⛔ This browser is blocking local storage, so nothing you enter will be saved. Allow site data for this page, or use another browser.</div>');
+  }
+  el.innerHTML = out.join('');
+}
+
+function renderDashboard() {
+  const certs = db.certifications;
+  $('dash-cert-count').textContent = plural(certs.length, 'cert');
+
+  const alerts = []; // [cssClass, html, icon]
+  if (certs.some(c => c.sample)) {
+    alerts.push(['info', 'Certifications marked <em>sample</em> have placeholder dates. Edit each one on the Certifications tab to match your real cycle, or delete the ones you don\'t hold.', 'ℹ️']);
+  }
+  const hasData = db.activities.length > 0;
+  if (hasData && storageOK) {
+    const last = db.meta.lastExport;
+    const stale = !last || (Date.now() - Date.parse(last)) > 30 * DAY_MS;
+    const changedSince = !last || (db.meta.lastChange && db.meta.lastChange > last);
+    if (stale && changedSince) {
+      alerts.push(['info', `${last ? 'Your last backup was ' + esc(last.slice(0, 10)) + '.' : 'You haven\'t downloaded a backup yet.'} Browser data can be erased by clearing site data. <button class="btn btn-primary" data-action="export-json">Download backup</button>`, '💾']);
+    }
+  }
+  certs.forEach(c => {
+    const n = esc(c.name);
+    if (c.feeDue) {
+      const d = daysFromToday(c.feeDue);
+      if (d < 0) alerts.push(['danger', `${n} fee was due <strong>${-d} days ago</strong> (${esc(c.feeDue)}). Once paid, set the next fee date.`]);
+      else if (d <= 60) alerts.push(['', `${n} fee due in <strong>${plural(d, 'day')}</strong> (${esc(c.feeDue)})`]);
+    }
+    const s = certStats(c);
+    if (!s.validDates) { alerts.push(['danger', `${n} has missing or invalid cycle dates. Edit it on the Certifications tab.`]); return; }
+    if (s.expired) {
+      alerts.push(['danger', `${n} cycle ended ${esc(c.end)}${s.remaining > 0 ? ` with <strong>${fmt(s.remaining)}h</strong> still needed` : ''}. Check your status with ${esc(c.body)} and start the next cycle.`]);
+    } else if (s.daysLeft <= 90) {
+      alerts.push([s.remaining > 0 ? 'danger' : '', `${n} cycle ends in <strong>${plural(s.daysLeft, 'day')}</strong> (${esc(c.end)})${s.remaining > 0 ? ` and still needs <strong>${fmt(s.remaining)}h</strong>` : ''}`]);
+    }
+    if (c.annualType === 'required') {
+      s.periods.forEach(p => {
+        if (p.state === 'past' && !p.met) alerts.push(['danger', `${n}: annual minimum not met for ${esc(p.label)} (${fmt(p.earned)}/${fmt(c.annualMin)}h).`]);
+        if (p.state === 'current' && !p.met && p.daysLeft <= 60) alerts.push(['', `${n}: ${fmt(c.annualMin - p.earned)}h more needed by ${esc(p.end)} to meet the ${esc(p.label)} annual minimum.`]);
+      });
     }
   });
-  alertsEl.innerHTML = alerts.map(a => `<div class="alert-banner">⚠️ ${a}</div>`).join('');
+  $('dash-alerts').innerHTML = alerts.map(([cls, html, icon]) => `<div class="alert-banner ${cls}">${icon || '⚠️'} ${html}</div>`).join('');
 
-  const cardsEl = document.getElementById('dash-cards');
-  const emptyEl = document.getElementById('dash-empty');
-
-  if (certs.length === 0) {
-    cardsEl.innerHTML = '';
-    emptyEl.style.display = 'block';
-    return;
-  }
-  emptyEl.style.display = 'none';
+  const cardsEl = $('dash-cards');
+  if (certs.length === 0) { cardsEl.innerHTML = ''; $('dash-empty').style.display = 'block'; return; }
+  $('dash-empty').style.display = 'none';
 
   cardsEl.innerHTML = certs.map(cert => {
-    const mappings = db.mapping.filter(m => m.certId === cert.id);
-    const earnedTotal = mappings.reduce((s, m) => s + m.eligibleHours, 0);
-    const submittedTotal = mappings.filter(m => m.submitted === 'yes').reduce((s, m) => s + m.eligibleHours, 0);
-    const remaining = Math.max(0, cert.cycleTotal - earnedTotal);
-    const missingEvidence = mappings.filter(m => m.evidenceStatus === 'missing').length;
+    const s = certStats(cert);
+    const head = `<h3>${esc(cert.name)}${cert.sample ? ' <span class="chip chip-gray">sample</span>' : ''}</h3>`;
+    if (!s.validDates) return `<div class="cert-card">${head}<div class="body">${esc(cert.body)} · <span class="text-danger">Cycle dates missing or invalid</span></div></div>`;
+    const status = s.expired ? 'Ended' : s.notStarted ? `Starts ${esc(cert.start)}` : `${plural(s.daysLeft, 'day')} left`;
+    const sub = `<div class="body">${esc(cert.body)} · Cycle ${esc(cert.start)} → ${esc(cert.end)} · ${status}</div>`;
+    const notes = [];
+    if (s.outside > 0) notes.push(`<div class="card-note">ℹ️ ${fmt(s.outside)}h mapped from activities outside this cycle (not counted)</div>`);
+    if (s.missingEvidence > 0) notes.push(`<div class="card-note text-danger">⚠️ ${plural(s.missingEvidence, 'mapping')} with missing evidence</div>`);
+    if (cert.feeDue) notes.push(`<div class="card-note">💳 Fee due: ${esc(cert.feeDue)}</div>`);
 
-    // Annual gap calc
-    const cycleStart = new Date(cert.start);
-    const cycleEnd = new Date(cert.end);
-    const cycleMonths = Math.max(1, (cycleEnd - cycleStart) / (30.44 * 24 * 3600000));
-    const monthsElapsed = Math.max(0, (today - cycleStart) / (30.44 * 24 * 3600000));
-    const paceHoursNeeded = Math.min(cert.cycleTotal, (cert.cycleTotal / cycleMonths) * monthsElapsed);
-    const paceGap = Math.max(0, paceHoursNeeded - earnedTotal).toFixed(1);
+    if (!cert.cycleTotal) {
+      return `<div class="cert-card">${head}${sub}<div class="card-note">No CPE requirement recorded. Tracking the expiry date only.</div>
+        <div class="stat-row"><div class="stat"><div class="val">${fmt(s.earned)}h</div><div class="lbl">Logged</div></div></div>${notes.join('')}</div>`;
+    }
 
-    const daysLeft = Math.round((cycleEnd - today) / 86400000);
-    const progressPct = Math.min(100, Math.round((earnedTotal / cert.cycleTotal) * 100));
-    const submitPct = Math.min(100, Math.round((submittedTotal / cert.cycleTotal) * 100));
+    const pct = Math.min(100, Math.round(s.earned / cert.cycleTotal * 100));
+    const subPct = Math.min(100, Math.round(s.submitted / cert.cycleTotal * 100));
+    const behind = -s.paceDelta;
+    const fill = s.remaining === 0 ? 'var(--success)'
+      : behind <= 0.05 ? 'var(--accent)'
+      : behind <= cert.cycleTotal * 0.1 ? 'var(--warn)' : 'var(--danger)';
+    let paceVal, paceColor, paceLbl;
+    if (s.remaining === 0) { paceVal = '✓'; paceColor = 'var(--success)'; paceLbl = 'Complete'; }
+    else if (s.notStarted) { paceVal = '—'; paceColor = 'var(--text2)'; paceLbl = 'Pace'; }
+    else if (Math.abs(s.paceDelta) < 0.05) { paceVal = '0.0h'; paceColor = 'var(--success)'; paceLbl = 'On pace'; }
+    else if (s.paceDelta > 0) { paceVal = '+' + fmt1(s.paceDelta) + 'h'; paceColor = 'var(--success)'; paceLbl = 'Ahead of pace'; }
+    else { paceVal = fmt1(behind) + 'h'; paceColor = 'var(--danger)'; paceLbl = 'Behind pace'; }
 
-    const fillColor = progressPct >= 100 ? '#38c7a0' : progressPct >= 60 ? '#4f7ef8' : progressPct >= 30 ? '#f5a623' : '#e05252';
+    let annual = '';
+    if (s.periods.length) {
+      const shown = s.periods.filter(p => p.state !== 'future');
+      annual = `<div class="annual"><div class="annual-title">Annual minimum · ${fmt(cert.annualMin)}h per ${cert.annualBasis === 'calendar' ? 'calendar year' : 'cycle year'} (${cert.annualType})</div>` +
+        (shown.length ? shown.map(p => {
+          const cls = p.met ? 'text-success' : p.state === 'past' ? (cert.annualType === 'required' ? 'text-danger' : 'text-warn') : 'text-warn';
+          const mark = p.met ? '✓' : p.state === 'past' ? '✗' : '…';
+          return `<div class="annual-row"><span>${esc(p.label)}${p.partial ? '*' : ''} <span class="when">${esc(p.start)} → ${esc(p.end)}</span></span><span class="${cls}">${fmt(p.earned)}/${fmt(cert.annualMin)}h ${mark}</span></div>`;
+        }).join('') : '<div class="annual-row when">Cycle has not started yet.</div>') +
+        (shown.some(p => p.partial) ? '<div class="card-note" style="font-size:11px">* partial year inside this cycle</div>' : '') + '</div>';
+    }
 
     return `
       <div class="cert-card">
-        <h3>${esc(cert.name)}</h3>
-        <div class="body">${esc(cert.body)} · Renews ${cert.end} · ${daysLeft >= 0 ? daysLeft + 'd left' : 'Expired'}</div>
-
+        ${head}${sub}
         <div class="progress-row">
           <span class="progress-label">Earned</span>
-          <div class="progress-bar"><div class="progress-fill" style="width:${progressPct}%;background:${fillColor}"></div></div>
-          <span class="progress-val" style="color:${fillColor}">${earnedTotal}/${cert.cycleTotal}h</span>
+          <div class="progress-bar" role="progressbar" aria-label="Earned" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${pct}%;background:${fill}"></div></div>
+          <span class="progress-val" style="color:${fill}">${fmt(s.earned)}/${fmt(cert.cycleTotal)}h</span>
         </div>
         <div class="progress-row">
           <span class="progress-label">Submitted</span>
-          <div class="progress-bar"><div class="progress-fill" style="width:${submitPct}%;background:var(--success)"></div></div>
-          <span class="progress-val text-success">${submittedTotal}h</span>
+          <div class="progress-bar" role="progressbar" aria-label="Submitted" aria-valuenow="${subPct}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${subPct}%;background:var(--success)"></div></div>
+          <span class="progress-val text-success">${fmt(s.submitted)}h</span>
         </div>
-
         <div class="stat-row">
-          <div class="stat">
-            <div class="val">${earnedTotal}h</div>
-            <div class="lbl">Earned</div>
-          </div>
-          <div class="stat">
-            <div class="val" style="color:var(--success)">${submittedTotal}h</div>
-            <div class="lbl">Submitted</div>
-          </div>
-          <div class="stat">
-            <div class="val" style="color:${remaining > 0 ? 'var(--warn)' : 'var(--success)'}">${remaining}h</div>
-            <div class="lbl">Remaining</div>
-          </div>
-          <div class="stat">
-            <div class="val" style="color:${parseFloat(paceGap) > 0 ? 'var(--danger)' : 'var(--success)'}">${paceGap}h</div>
-            <div class="lbl">Pace Gap</div>
-          </div>
+          <div class="stat"><div class="val">${fmt(s.earned)}h</div><div class="lbl">Earned</div></div>
+          <div class="stat"><div class="val" style="color:var(--success)">${fmt(s.submitted)}h</div><div class="lbl">Submitted</div></div>
+          <div class="stat"><div class="val" style="color:${s.remaining > 0 ? 'var(--warn)' : 'var(--success)'}">${fmt(s.remaining)}h</div><div class="lbl">Remaining</div></div>
+          <div class="stat" title="Compared with earning the cycle total evenly from start to end. Target today: ${fmt1(s.expected)}h"><div class="val" style="color:${paceColor}">${paceVal}</div><div class="lbl">${paceLbl}</div></div>
         </div>
-
-        ${missingEvidence > 0 ? `<div style="margin-top:12px;font-size:12px;color:var(--danger)">⚠️ ${missingEvidence} mapping(s) with missing evidence</div>` : ''}
-        ${cert.feeDue ? `<div style="margin-top:6px;font-size:12px;color:var(--text2)">💳 Fee due: ${cert.feeDue}</div>` : ''}
-        ${cert.annualMin > 0 ? `<div style="margin-top:4px;font-size:12px;color:var(--text2)">📅 Annual minimum: ${cert.annualMin}h/yr</div>` : ''}
+        ${s.perMonth > 0 ? `<div class="card-note" style="margin-top:10px">📈 About ${fmt1(s.perMonth)}h per month needed to finish on time</div>` : ''}
+        ${annual}
+        ${notes.join('')}
       </div>`;
   }).join('');
 }
 
-// ─── UTILITY ─────────────────────────────────────────────────────────────────
-function esc(s) {
-  if (!s) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// ─── BACKUP / EXPORT / IMPORT ────────────────────────────────────────────────
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-// ─── CERT QUICK-PICK DATA ─────────────────────────────────────────────────────
+function exportJSON() {
+  const payload = { app: 'CertCPE', schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), data: db };
+  downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `certcpe-backup-${todayStr()}.json`);
+  // Record the backup time (without counting it as a data change).
+  db.meta.lastExport = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) { /* not critical */ }
+  toast('✅ Backup downloaded.');
+  renderAll();
+}
+
+function csvCell(v) {
+  let s = str(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // stop spreadsheets treating text as a formula
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function toCSV(header, rows) {
+  return '﻿' + [header, ...rows].map(r => r.map((v, i) => typeof v === 'number' ? String(v) : csvCell(v)).join(',')).join('\r\n') + '\r\n';
+}
+
+function exportActivitiesCSV() {
+  if (!db.activities.length) { toast('Nothing to export yet.'); return; }
+  const certName = new Map(db.certifications.map(c => [c.id, c.name]));
+  const rows = activitiesNewestFirst().map(a => [a.date, a.title, a.provider, a.category, a.hours, a.description, a.url, a.notes, a.file ? a.file.name : '',
+    db.mapping.filter(m => m.activityId === a.id).map(m => certName.get(m.certId)).filter(Boolean).join('; ')]);
+  downloadBlob(new Blob([toCSV(['Date', 'Title', 'Provider', 'Category', 'Hours', 'Description', 'URL', 'Notes', 'Evidence File', 'Mapped To'], rows)], { type: 'text/csv;charset=utf-8' }), `certcpe-activities-${todayStr()}.csv`);
+  toast('✅ Activities CSV downloaded.');
+}
+
+function exportMappingCSV() {
+  if (!db.mapping.length) { toast('Nothing to export yet.'); return; }
+  const actById = new Map(db.activities.map(a => [a.id, a]));
+  const certById = new Map(db.certifications.map(c => [c.id, c]));
+  const rows = db.mapping.filter(m => actById.has(m.activityId) && certById.has(m.certId)).map(m => {
+    const a = actById.get(m.activityId), c = certById.get(m.certId);
+    const inCycle = isYMD(c.start) && isYMD(c.end) && a.date >= c.start && a.date <= c.end;
+    return [c.name, c.body, a.date, a.title, a.provider, a.category, a.hours, m.eligibleHours, inCycle ? 'Yes' : 'No', m.submitted === 'yes' ? 'Yes' : 'No', m.submissionDate, (EVIDENCE[m.evidenceStatus] || EVIDENCE.pending).long, a.file ? a.file.name : ''];
+  }).sort((x, y) => (x[0] + x[2] < y[0] + y[2] ? -1 : 1));
+  downloadBlob(new Blob([toCSV(['Certification', 'Issuing Body', 'Activity Date', 'Activity Title', 'Provider', 'Category', 'Activity Hours', 'Eligible Hours', 'In Current Cycle', 'Submitted', 'Submission Date', 'Evidence Status', 'Evidence File'], rows)], { type: 'text/csv;charset=utf-8' }), `certcpe-mappings-${todayStr()}.csv`);
+  toast('✅ Mappings CSV downloaded.');
+}
+
+function importJSON(input) {
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    let next;
+    try { next = normalizeDB(JSON.parse(e.target.result)); }
+    catch (err) { toast('⚠️ Not a valid CertCPE backup: ' + err.message, true); return; }
+    const files = next.activities.filter(a => a.file).length;
+    const msg = `Restore "${file.name}"?\n\n` +
+      `It contains ${plural(next.activities.length, 'activity')} (${plural(files, 'evidence file')}), ` +
+      `${plural(next.certifications.length, 'certification')} and ${plural(next.mapping.length, 'mapping')}.\n\n` +
+      `This REPLACES everything currently in this browser (${db.activities.length} activities, ${db.certifications.length} certifications, ${db.mapping.length} mappings).`;
+    if (!confirm(msg)) return;
+    const prevErr = loadErrorRaw;
+    loadErrorRaw = null; // restoring is an explicit choice to replace unreadable data
+    if (!commit(d => { d.activities = next.activities; d.certifications = next.certifications; d.mapping = next.mapping; d.meta = next.meta; }, '✅ Backup restored.')) {
+      loadErrorRaw = prevErr; renderGlobalAlerts();
+    }
+  };
+  reader.onerror = () => toast('⚠️ Could not read that file.', true);
+  reader.readAsText(file);
+}
+
+function clearAll() {
+  if (!confirm('Erase ALL activities, certifications, mappings and evidence files from this browser?\n\nThis cannot be undone. Download a backup first if you might need the data.')) return;
+  if (!confirm('Are you sure? Everything will be permanently erased.')) return;
+  // The storage key stays (with empty lists) so sample certifications are not re-seeded on reload.
+  commit(d => { d.activities = []; d.certifications = []; d.mapping = []; d.meta = { lastExport: '', lastChange: '' }; }, '🗑️ All data erased.');
+}
+
+function renderData() {
+  const used = storageUsedChars();
+  const pct = Math.min(100, Math.round(used / NOMINAL_QUOTA_CHARS * 100));
+  const files = db.activities.filter(a => a.file);
+  const fileChars = files.reduce((t, a) => t + a.file.data.length, 0);
+  $('storage-usage').innerHTML = `Using about <strong>${fmtBytes(used)}</strong> of roughly 5 MB (${pct}%). ` +
+    `${plural(files.length, 'evidence file')} take ${fmtBytes(fileChars)} of that.` +
+    (pct >= 80 ? ' <span class="text-danger">Storage is nearly full; link large files by URL instead.</span>' : '');
+  $('last-backup').textContent = db.meta.lastExport ? 'Last backup: ' + new Date(db.meta.lastExport).toLocaleString() : 'No backup downloaded from this browser yet.';
+}
+
+// ─── RENDER ALL ──────────────────────────────────────────────────────────────
+function renderAll() {
+  renderGlobalAlerts();
+  if (currentSection === 'dashboard') renderDashboard();
+  if (currentSection === 'activities') renderActivities();
+  if (currentSection === 'certifications') renderCertifications();
+  if (currentSection === 'mapping') renderMapping();
+  if (currentSection === 'data') renderData();
+  // keep badges current regardless of the visible tab
+  $('act-count-badge').textContent = db.activities.length;
+  $('cert-count-badge').textContent = db.certifications.length;
+  $('map-count-badge').textContent = db.mapping.length;
+}
+
+// ─── CERT QUICK-PICK DATA ────────────────────────────────────────────────────
+// years: cycle length used to pre-fill the end date. basis/type: how the annual minimum works.
+// Values marked "verified" were checked against the issuer's own pages on 2026-12-01.
+// Entries with total 0 have no CPE scheme recorded here: only the expiry is tracked, and
+// dates are left for you to fill in because validity rules differ by vendor.
 const CERT_PRESETS = {
-  // ISC²
-  'CISSP':        { name:'CISSP',         body:'ISC²',           cycleTotal:120, annualMin:40 },
-  'SSCP':         { name:'SSCP',          body:'ISC²',           cycleTotal:60,  annualMin:20 },
-  'CCSP':         { name:'CCSP',          body:'ISC²',           cycleTotal:90,  annualMin:30 },
-  'CSSLP':        { name:'CSSLP',         body:'ISC²',           cycleTotal:90,  annualMin:30 },
-  'CGRC':         { name:'CGRC',          body:'ISC²',           cycleTotal:90,  annualMin:30 },
-  'CISSP-ISSAP':  { name:'CISSP-ISSAP',   body:'ISC²',           cycleTotal:120, annualMin:40 },
-  'CISSP-ISSEP':  { name:'CISSP-ISSEP',   body:'ISC²',           cycleTotal:120, annualMin:40 },
-  'CISSP-ISSMP':  { name:'CISSP-ISSMP',   body:'ISC²',           cycleTotal:120, annualMin:40 },
-  // ISACA
-  'CISM':         { name:'CISM',          body:'ISACA',          cycleTotal:120, annualMin:20 },
-  'CISA':         { name:'CISA',          body:'ISACA',          cycleTotal:120, annualMin:20 },
-  'CRISC':        { name:'CRISC',         body:'ISACA',          cycleTotal:120, annualMin:20 },
-  'CDPSE':        { name:'CDPSE',         body:'ISACA',          cycleTotal:120, annualMin:20 },
-  'CGEIT':        { name:'CGEIT',         body:'ISACA',          cycleTotal:120, annualMin:20 },
-  // CompTIA
-  'Security+':    { name:'Security+',     body:'CompTIA',        cycleTotal:50,  annualMin:0  },
-  'CySA+':        { name:'CySA+',         body:'CompTIA',        cycleTotal:60,  annualMin:0  },
-  'PenTest+':     { name:'PenTest+',      body:'CompTIA',        cycleTotal:60,  annualMin:0  },
-  'CASP+':        { name:'CASP+',         body:'CompTIA',        cycleTotal:75,  annualMin:0  },
-  'Cloud+':       { name:'Cloud+',        body:'CompTIA',        cycleTotal:50,  annualMin:0  },
-  'Network+':     { name:'Network+',      body:'CompTIA',        cycleTotal:30,  annualMin:0  },
-  // EC-Council
-  'CEH':          { name:'CEH',           body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  'CPENT':        { name:'CPENT',         body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  'CHFI':         { name:'CHFI',          body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  'CCISO':        { name:'CCISO',         body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  'ECSA':         { name:'ECSA',          body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  // GIAC
-  'GSEC':         { name:'GSEC',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GPEN':         { name:'GPEN',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GCIH':         { name:'GCIH',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GCIA':         { name:'GCIA',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GCFE':         { name:'GCFE',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GCFA':         { name:'GCFA',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GWAPT':        { name:'GWAPT',         body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GXPN':         { name:'GXPN',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GREM':         { name:'GREM',          body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  'GSTRT':        { name:'GSTRT',         body:'GIAC / SANS',    cycleTotal:36,  annualMin:0  },
-  // Offensive Security — no formal CPE renewal cycle; 3-yr industry convention used
-  'OSCP':         { name:'OSCP',          body:'Offensive Security', cycleTotal:0, annualMin:0 },
-  'OSEP':         { name:'OSEP',          body:'Offensive Security', cycleTotal:0, annualMin:0 },
-  'OSWE':         { name:'OSWE',          body:'Offensive Security', cycleTotal:0, annualMin:0 },
-  'OSED':         { name:'OSED',          body:'Offensive Security', cycleTotal:0, annualMin:0 },
-  'OSEE':         { name:'OSEE',          body:'Offensive Security', cycleTotal:0, annualMin:0 },
-  // Cloud
-  'AWS-SAA':      { name:'AWS Certified Solutions Architect – Associate', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
-  'AWS-SAP':      { name:'AWS Certified Solutions Architect – Professional', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
-  'AWS-SCS':      { name:'AWS Certified Security – Specialty', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
-  'AZ-500':       { name:'AZ-500 Azure Security Engineer',  body:'Microsoft',   cycleTotal:0, annualMin:0 },
-  'SC-200':       { name:'SC-200 Security Operations Analyst', body:'Microsoft', cycleTotal:0, annualMin:0 },
-  'SC-300':       { name:'SC-300 Identity and Access Administrator', body:'Microsoft', cycleTotal:0, annualMin:0 },
-  'GCP-PCSE':     { name:'Professional Cloud Security Engineer', body:'Google Cloud', cycleTotal:0, annualMin:0 },
-  // Privacy (IAPP — 2yr cycle, 20 CPE)
-  'CIPP/US':      { name:'CIPP/US',       body:'IAPP',           cycleTotal:20,  annualMin:0  },
-  'CIPP/E':       { name:'CIPP/E',        body:'IAPP',           cycleTotal:20,  annualMin:0  },
-  'CIPM':         { name:'CIPM',          body:'IAPP',           cycleTotal:20,  annualMin:0  },
-  'CIPT':         { name:'CIPT',          body:'IAPP',           cycleTotal:20,  annualMin:0  },
-  'FIP':          { name:'FIP',           body:'IAPP',           cycleTotal:20,  annualMin:0  },
-  // Audit / Risk
-  'CIA':          { name:'CIA',           body:'IIA',            cycleTotal:80,  annualMin:0  },
-  'CRMA':         { name:'CRMA',          body:'IIA',            cycleTotal:80,  annualMin:0  },
-  'CRCM':         { name:'CRCM',          body:'ABA',            cycleTotal:90,  annualMin:0  },
-  'CGAP':         { name:'CGAP',          body:'IIA',            cycleTotal:80,  annualMin:0  },
-  // Other
-  'CEH-Master':   { name:'CEH Master',    body:'EC-Council',     cycleTotal:120, annualMin:0  },
-  'eWPT':         { name:'eWPT',          body:'eLearnSecurity', cycleTotal:0,   annualMin:0  },
-  'eCPPT':        { name:'eCPPT',         body:'eLearnSecurity', cycleTotal:0,   annualMin:0  },
-  'BTL1':         { name:'BTL1',          body:'Security Blue Team', cycleTotal:0, annualMin:0 },
-  'BTL2':         { name:'BTL2',          body:'Security Blue Team', cycleTotal:0, annualMin:0 },
+  // ISC2 — verified: 3-year cycle; annual figures are "suggested", the 3-year total is required.
+  'CISSP':        { group:'ISC2', label:'CISSP — Certified Information Systems Security Professional', name:'CISSP', body:'ISC2', cycleTotal:120, annualMin:40, years:3, basis:'cycle', type:'recommended' },
+  'SSCP':         { group:'ISC2', label:'SSCP — Systems Security Certified Practitioner', name:'SSCP', body:'ISC2', cycleTotal:60, annualMin:20, years:3, basis:'cycle', type:'recommended' },
+  'CCSP':         { group:'ISC2', label:'CCSP — Certified Cloud Security Professional', name:'CCSP', body:'ISC2', cycleTotal:90, annualMin:30, years:3, basis:'cycle', type:'recommended' },
+  'CSSLP':        { group:'ISC2', label:'CSSLP — Certified Secure Software Lifecycle Professional', name:'CSSLP', body:'ISC2', cycleTotal:90, annualMin:30, years:3, basis:'cycle', type:'recommended' },
+  'CGRC':         { group:'ISC2', label:'CGRC — Certified in Governance, Risk and Compliance', name:'CGRC', body:'ISC2', cycleTotal:60, annualMin:20, years:3, basis:'cycle', type:'recommended' },
+  'CC':           { group:'ISC2', label:'CC — Certified in Cybersecurity', name:'CC', body:'ISC2', cycleTotal:45, annualMin:15, years:3, basis:'cycle', type:'recommended' },
+  // Concentrations held with a CISSP: 20 of the CISSP cycle's credits must relate to the concentration.
+  'CISSP-ISSAP':  { group:'ISC2', label:'CISSP-ISSAP — Architecture concentration (20 of CISSP credits)', name:'CISSP-ISSAP', body:'ISC2', cycleTotal:20, annualMin:0, years:3, basis:'cycle', type:'recommended' },
+  'CISSP-ISSEP':  { group:'ISC2', label:'CISSP-ISSEP — Engineering concentration (20 of CISSP credits)', name:'CISSP-ISSEP', body:'ISC2', cycleTotal:20, annualMin:0, years:3, basis:'cycle', type:'recommended' },
+  'CISSP-ISSMP':  { group:'ISC2', label:'CISSP-ISSMP — Management concentration (20 of CISSP credits)', name:'CISSP-ISSMP', body:'ISC2', cycleTotal:20, annualMin:0, years:3, basis:'cycle', type:'recommended' },
+  // ISACA — verified: 20 hours required every year, 120 over three years.
+  'CISM':         { group:'ISACA', label:'CISM — Certified Information Security Manager', name:'CISM', body:'ISACA', cycleTotal:120, annualMin:20, years:3, basis:'calendar', type:'required' },
+  'CISA':         { group:'ISACA', label:'CISA — Certified Information Systems Auditor', name:'CISA', body:'ISACA', cycleTotal:120, annualMin:20, years:3, basis:'calendar', type:'required' },
+  'CRISC':        { group:'ISACA', label:'CRISC — Certified in Risk and Information Systems Control', name:'CRISC', body:'ISACA', cycleTotal:120, annualMin:20, years:3, basis:'calendar', type:'required' },
+  'CDPSE':        { group:'ISACA', label:'CDPSE — Certified Data Privacy Solutions Engineer', name:'CDPSE', body:'ISACA', cycleTotal:120, annualMin:20, years:3, basis:'calendar', type:'required' },
+  'CGEIT':        { group:'ISACA', label:'CGEIT — Certified in the Governance of Enterprise IT', name:'CGEIT', body:'ISACA', cycleTotal:120, annualMin:20, years:3, basis:'calendar', type:'required' },
+  // ISACA AI credentials — verified: 10 CPE required every year, 30 over three years.
+  'AAISM':        { group:'ISACA', label:'AAISM — Advanced in AI Security Management (requires CISM or CISSP)', name:'AAISM', body:'ISACA', cycleTotal:30, annualMin:10, years:3, basis:'calendar', type:'required' },
+  'AAIR':         { group:'ISACA', label:'AAIR — Advanced in AI Risk', name:'AAIR', body:'ISACA', cycleTotal:30, annualMin:10, years:3, basis:'calendar', type:'required' },
+  'AAIA':         { group:'ISACA', label:'AAIA — Advanced in AI Audit', name:'AAIA', body:'ISACA', cycleTotal:30, annualMin:10, years:3, basis:'calendar', type:'required' },
+  // CompTIA — verified: three-year cycle, CEUs per certification, no annual minimum.
+  'Security+':    { group:'CompTIA', label:'Security+', name:'Security+', body:'CompTIA', cycleTotal:50, annualMin:0, years:3 },
+  'CySA+':        { group:'CompTIA', label:'CySA+ — Cybersecurity Analyst', name:'CySA+', body:'CompTIA', cycleTotal:60, annualMin:0, years:3 },
+  'PenTest+':     { group:'CompTIA', label:'PenTest+', name:'PenTest+', body:'CompTIA', cycleTotal:60, annualMin:0, years:3 },
+  'SecurityX':    { group:'CompTIA', label:'SecurityX (formerly CASP+)', name:'SecurityX', body:'CompTIA', cycleTotal:75, annualMin:0, years:3 },
+  'Cloud+':       { group:'CompTIA', label:'Cloud+', name:'Cloud+', body:'CompTIA', cycleTotal:50, annualMin:0, years:3 },
+  'Network+':     { group:'CompTIA', label:'Network+', name:'Network+', body:'CompTIA', cycleTotal:30, annualMin:0, years:3 },
+  // EC-Council — verified (CHFI/CCISO handbooks): 120 credits per three years, no annual minimum stated.
+  'CEH':          { group:'EC-Council', label:'CEH — Certified Ethical Hacker', name:'CEH', body:'EC-Council', cycleTotal:120, annualMin:0, years:3 },
+  'CPENT':        { group:'EC-Council', label:'CPENT — Certified Penetration Testing Professional', name:'CPENT', body:'EC-Council', cycleTotal:120, annualMin:0, years:3 },
+  'CHFI':         { group:'EC-Council', label:'CHFI — Computer Hacking Forensic Investigator', name:'CHFI', body:'EC-Council', cycleTotal:120, annualMin:0, years:3 },
+  'CCISO':        { group:'EC-Council', label:'CCISO — Certified Chief Information Security Officer', name:'CCISO', body:'EC-Council', cycleTotal:120, annualMin:0, years:3 },
+  'CEH-Master':   { group:'EC-Council', label:'CEH Master', name:'CEH Master', body:'EC-Council', cycleTotal:120, annualMin:0, years:3 },
+  // GIAC — verified: 36 CPEs over four years.
+  'GSEC':         { group:'GIAC', label:'GSEC — GIAC Security Essentials', name:'GSEC', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GPEN':         { group:'GIAC', label:'GPEN — GIAC Penetration Tester', name:'GPEN', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GCIH':         { group:'GIAC', label:'GCIH — GIAC Certified Incident Handler', name:'GCIH', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GCIA':         { group:'GIAC', label:'GCIA — GIAC Certified Intrusion Analyst', name:'GCIA', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GCFE':         { group:'GIAC', label:'GCFE — GIAC Certified Forensic Examiner', name:'GCFE', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GCFA':         { group:'GIAC', label:'GCFA — GIAC Certified Forensic Analyst', name:'GCFA', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GWAPT':        { group:'GIAC', label:'GWAPT — GIAC Web Application Penetration Tester', name:'GWAPT', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GXPN':         { group:'GIAC', label:'GXPN — GIAC Exploit Researcher and Advanced Penetration Tester', name:'GXPN', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GREM':         { group:'GIAC', label:'GREM — GIAC Reverse Engineering Malware', name:'GREM', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  'GSTRT':        { group:'GIAC', label:'GSTRT — GIAC Strategic Planning, Policy, and Leadership', name:'GSTRT', body:'GIAC', cycleTotal:36, annualMin:0, years:4 },
+  // IAPP — verified: 20 CPE credits per certification per two-year term.
+  'CIPP/US':      { group:'IAPP (Privacy)', label:'CIPP/US — Certified Information Privacy Professional (US)', name:'CIPP/US', body:'IAPP', cycleTotal:20, annualMin:0, years:2 },
+  'CIPP/E':       { group:'IAPP (Privacy)', label:'CIPP/E — Certified Information Privacy Professional (Europe)', name:'CIPP/E', body:'IAPP', cycleTotal:20, annualMin:0, years:2 },
+  'CIPM':         { group:'IAPP (Privacy)', label:'CIPM — Certified Information Privacy Manager', name:'CIPM', body:'IAPP', cycleTotal:20, annualMin:0, years:2 },
+  'CIPT':         { group:'IAPP (Privacy)', label:'CIPT — Certified Information Privacy Technologist', name:'CIPT', body:'IAPP', cycleTotal:20, annualMin:0, years:2 },
+  // IIA — verified: CPE reported every calendar year (CIA 40h; CRMA/CGAP 20h). One-year cycles.
+  'CIA':          { group:'Audit / Risk / Compliance', label:'CIA — Certified Internal Auditor (IIA, 40h/yr)', name:'CIA', body:'IIA', cycleTotal:40, annualMin:40, years:'calendar', basis:'calendar', type:'required' },
+  'CRMA':         { group:'Audit / Risk / Compliance', label:'CRMA — Certification in Risk Management Assurance (IIA, 20h/yr)', name:'CRMA', body:'IIA', cycleTotal:20, annualMin:20, years:'calendar', basis:'calendar', type:'required' },
+  'CGAP':         { group:'Audit / Risk / Compliance', label:'CGAP — Certified Government Auditing Professional (IIA, 20h/yr)', name:'CGAP', body:'IIA', cycleTotal:20, annualMin:20, years:'calendar', basis:'calendar', type:'required' },
+  // ABA — verified: 60 CE credits every three years.
+  'CRCM':         { group:'Audit / Risk / Compliance', label:'CRCM — Certified Regulatory Compliance Manager (ABA)', name:'CRCM', body:'ABA', cycleTotal:60, annualMin:0, years:3 },
+  // No CPE scheme recorded — expiry tracking only. Enter your own dates.
+  'OSCP':         { group:'Expiry tracking only', label:'OSCP / OSCP+ (OffSec)', name:'OSCP', body:'OffSec', cycleTotal:0, annualMin:0 },
+  'OSEP':         { group:'Expiry tracking only', label:'OSEP (OffSec)', name:'OSEP', body:'OffSec', cycleTotal:0, annualMin:0 },
+  'OSWE':         { group:'Expiry tracking only', label:'OSWE (OffSec)', name:'OSWE', body:'OffSec', cycleTotal:0, annualMin:0 },
+  'OSED':         { group:'Expiry tracking only', label:'OSED (OffSec)', name:'OSED', body:'OffSec', cycleTotal:0, annualMin:0 },
+  'OSEE':         { group:'Expiry tracking only', label:'OSEE (OffSec)', name:'OSEE', body:'OffSec', cycleTotal:0, annualMin:0 },
+  'AWS-SAA':      { group:'Expiry tracking only', label:'AWS Certified Solutions Architect – Associate', name:'AWS Certified Solutions Architect – Associate', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
+  'AWS-SAP':      { group:'Expiry tracking only', label:'AWS Certified Solutions Architect – Professional', name:'AWS Certified Solutions Architect – Professional', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
+  'AWS-SCS':      { group:'Expiry tracking only', label:'AWS Certified Security – Specialty', name:'AWS Certified Security – Specialty', body:'Amazon Web Services', cycleTotal:0, annualMin:0 },
+  'AZ-500':       { group:'Expiry tracking only', label:'Microsoft AZ-500 — Azure Security Engineer', name:'AZ-500 Azure Security Engineer', body:'Microsoft', cycleTotal:0, annualMin:0 },
+  'SC-200':       { group:'Expiry tracking only', label:'Microsoft SC-200 — Security Operations Analyst', name:'SC-200 Security Operations Analyst', body:'Microsoft', cycleTotal:0, annualMin:0 },
+  'SC-300':       { group:'Expiry tracking only', label:'Microsoft SC-300 — Identity and Access Administrator', name:'SC-300 Identity and Access Administrator', body:'Microsoft', cycleTotal:0, annualMin:0 },
+  'GCP-PCSE':     { group:'Expiry tracking only', label:'Google Professional Cloud Security Engineer', name:'Professional Cloud Security Engineer', body:'Google Cloud', cycleTotal:0, annualMin:0 },
+  'eWPT':         { group:'Expiry tracking only', label:'eWPT (INE / eLearnSecurity)', name:'eWPT', body:'INE Security', cycleTotal:0, annualMin:0 },
+  'eCPPT':        { group:'Expiry tracking only', label:'eCPPT (INE / eLearnSecurity)', name:'eCPPT', body:'INE Security', cycleTotal:0, annualMin:0 },
+  'BTL1':         { group:'Expiry tracking only', label:'BTL1 — Blue Team Level 1', name:'BTL1', body:'Security Blue Team', cycleTotal:0, annualMin:0 },
+  'BTL2':         { group:'Expiry tracking only', label:'BTL2 — Blue Team Level 2', name:'BTL2', body:'Security Blue Team', cycleTotal:0, annualMin:0 },
 };
 
-function applyQuickPick() {
-  const key = document.getElementById('cert-quickpick').value;
-  if (!key) return;
-  const p = CERT_PRESETS[key];
-  if (!p) return;
-  document.getElementById('cert-name').value = p.name;
-  document.getElementById('cert-body').value = p.body;
-  if (p.cycleTotal) document.getElementById('cert-cycle-total').value = p.cycleTotal;
-  if (p.annualMin) document.getElementById('cert-annual-min').value = p.annualMin;
-  // Default cycle start = today, end = 3 years out (2 for IAPP)
-  const today = new Date();
-  const years = p.body === 'IAPP' ? 2 : 3;
-  document.getElementById('cert-start').value = today.toISOString().slice(0,10);
-  const end = new Date(today);
-  end.setFullYear(end.getFullYear() + years);
-  end.setDate(end.getDate() - 1);
-  document.getElementById('cert-end').value = end.toISOString().slice(0,10);
-  toast('✅ Fields pre-filled — update dates and ID as needed.');
+function buildQuickPick() {
+  const groups = {};
+  Object.entries(CERT_PRESETS).forEach(([k, p]) => { (groups[p.group] = groups[p.group] || []).push([k, p]); });
+  $('cert-quickpick').innerHTML = '<option value="">— Select to auto-fill fields —</option>' +
+    Object.entries(groups).map(([g, items]) => `<optgroup label="${esc(g)}">` +
+      items.map(([k, p]) => `<option value="${esc(k)}">${esc(p.label)}</option>`).join('') + '</optgroup>').join('');
 }
 
-// ─── INIT ─────────────────────────────────────────────────────────────────────
-renderDashboard();
+function applyQuickPick() {
+  const p = CERT_PRESETS[$('cert-quickpick').value];
+  if (!p) return;
+  $('cert-name').value = p.name;
+  $('cert-body').value = p.body;
+  $('cert-cycle-total').value = p.cycleTotal;
+  $('cert-annual-min').value = p.annualMin || '';
+  $('cert-annual-basis').value = p.basis || 'cycle';
+  $('cert-annual-type').value = p.type || 'required';
+  if (p.years === 'calendar') {
+    const y = new Date().getFullYear();
+    $('cert-start').value = `${y}-01-01`;
+    $('cert-end').value = `${y}-12-31`;
+  } else if (p.years) {
+    // Keep an existing start date; otherwise assume the cycle starts today.
+    const start = isYMD($('cert-start').value) ? $('cert-start').value : todayStr();
+    $('cert-start').value = start;
+    $('cert-end').value = addDays(addYears(start, p.years), -1);
+  }
+  toast(p.years ? '✅ Fields pre-filled. Check the cycle dates against your issuer\'s portal.' : '✅ Name and issuer filled. Enter the dates your certification is valid for.');
+}
+
+// ─── EVENT WIRING ────────────────────────────────────────────────────────────
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const id = el.dataset.id;
+  switch (el.dataset.action) {
+    case 'nav': showSection(el.dataset.section); break;
+    case 'sort': sortBy(el.dataset.col); break;
+    case 'add-act': openActivityModal(); break;
+    case 'edit-act': openActivityModal(id); break;
+    case 'del-act': deleteActivity(id); break;
+    case 'save-act': saveActivity(); break;
+    case 'view-ev': viewEvidence(id); break;
+    case 'ev-download': downloadEvidence(); break;
+    case 'pick-file': $('act-file-input').click(); break;
+    case 'remove-file': pendingFile = null; setFileUI(null); break;
+    case 'add-cert': openCertModal(); break;
+    case 'edit-cert': openCertModal(id); break;
+    case 'del-cert': deleteCert(id); break;
+    case 'save-cert': saveCert(); break;
+    case 'add-map': openMappingModal(); break;
+    case 'edit-map': openMappingModal(id); break;
+    case 'del-map': deleteMapping(id); break;
+    case 'save-map': saveMapping(); break;
+    case 'close-modal': closeModal(el.dataset.modal); break;
+    case 'export-json': exportJSON(); break;
+    case 'export-csv-act': exportActivitiesCSV(); break;
+    case 'export-csv-map': exportMappingCSV(); break;
+    case 'import-json': $('import-input').click(); break;
+    case 'clear-all': clearAll(); break;
+    case 'dl-corrupt': downloadBlob(new Blob([loadErrorRaw || ''], { type: 'text/plain' }), `certcpe-unreadable-data-${todayStr()}.txt`); break;
+    case 'discard-corrupt':
+      if (confirm('Discard the unreadable data and start with an empty tracker? Download it first if you want to keep it.')) { loadErrorRaw = null; commit(() => {}, 'Started fresh.'); }
+      break;
+  }
+});
+$('act-file-input').addEventListener('change', e => handleFileSelect(e.target));
+$('import-input').addEventListener('change', e => importJSON(e.target));
+$('act-search').addEventListener('input', renderActivities);
+$('act-filter-cat').addEventListener('change', renderActivities);
+$('act-filter-year').addEventListener('change', renderActivities);
+$('map-filter-cert').addEventListener('change', renderMapping);
+$('map-filter-submitted').addEventListener('change', renderMapping);
+$('map-filter-evidence').addEventListener('change', renderMapping);
+$('cert-quickpick').addEventListener('change', applyQuickPick);
+window.addEventListener('storage', e => { // another tab changed the data
+  if (e.key === STORAGE_KEY && e.newValue) { try { db = normalizeDB(JSON.parse(e.newValue)); renderAll(); toast('Data updated from another tab.'); } catch (err) { /* ignore */ } }
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+buildQuickPick();
+renderAll();
 </script>
 </body>
 </html>
